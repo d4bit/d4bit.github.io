@@ -1,14 +1,17 @@
 ---
 import ExperienceTimeline from './ExperienceTimeline.astro';
+import { certifications } from '../config/certifications';
 
-const themeClasses = {
+type ThemeKey = 'cloud' | 'sfDev' | 'logic' | 'web';
+
+const themeClasses: Record<ThemeKey, string> = {
     cloud: "bg-indigo-50/80 text-indigo-800 dark:text-indigo-300 dark:bg-indigo-900/40 border-indigo-100 dark:border-indigo-800",
     sfDev: "bg-sky-50/80 text-sky-800 dark:text-sky-300 dark:bg-sky-900/40 border-sky-100 dark:border-sky-800",
     logic: "bg-emerald-50/80 text-emerald-800 dark:text-emerald-300 dark:bg-emerald-900/40 border-emerald-100 dark:border-emerald-800",
     web: "bg-orange-50/80 text-orange-800 dark:text-orange-300 dark:bg-orange-900/40 border-orange-100 dark:border-orange-800"
 };
 
-const techStack = [
+const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
     { name: "Sales Cloud", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJM0K9gRRQ5NkZAt4krbMQz1PumLjEb3N8dg&s", theme: "cloud" },
     { name: "Service Cloud", logo: "https://cdn.worldvectorlogo.com/logos/salesforce-service-cloud.svg", theme: "cloud" },
     { name: "Field Service Cloud", logo: "https://cdn.prod.website-files.com/62ab14c60bfc7da7685ed1fb/652d1e4c8404dd7d3f4b6a18_unnamed-removebg-preview.png", theme: "cloud" },
@@ -31,7 +34,7 @@ const techStack = [
     { name: "CSS", logo: "https://www.vectorlogo.zone/logos/w3_css/w3_css-icon.svg", theme: "web" }
 ];
 
-const categories = [
+const categories: { id: ThemeKey; label: string }[] = [
     { id: "cloud", label: "Salesforce Core & Clouds" },
     { id: "sfDev", label: "Development & DevOps" },
     { id: "logic", label: "Backend & Logic" },
@@ -43,21 +46,8 @@ const groupedStack = categories.map(cat => ({
     items: techStack.filter(tech => tech.theme === cat.id)
 }));
 
-const certifications = [
-    { title: "Application Architect", url: "https://trailhead.salesforce.com/en/credentials/applicationarchitect", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Application-Architect.png" },
-    { title: "Sharing and Visibility Architect", url: "https://trailhead.salesforce.com/en/credentials/sharingandvisibilityarchitect", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Sharing-and-Visibility-Designer.png" },
-    { title: "Data Architect", url: "https://trailhead.salesforce.com/en/credentials/dataarchitect", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Data-Architecture-and-Management-Designer.png" },
-    { title: "Platform Developer II", url: "https://trailhead.salesforce.com/en/credentials/platformdeveloperii", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-Developer-II.png" },
-    { title: "Agentforce Specialist", url: "https://trailhead.salesforce.com/en/credentials/agentforcespecialist", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/2025-02_Badge_SF-Certified_Agentforce-Specialist_High-Res.png" },
-    { title: "Service Cloud Consultant", url: "https://trailhead.salesforce.com/en/credentials/servicecloudconsultant", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Service-Cloud-Consultant.png" },
-    { title: "JavaScript Developer I", url: "https://trailhead.salesforce.com/en/credentials/javascriptdeveloperi", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/JavaScript-Developer-I.png" },
-    { title: "Platform Developer I", url: "https://trailhead.salesforce.com/en/credentials/platformdeveloperi", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-Developer-I.png" },
-    { title: "Platform App Builder", url: "https://trailhead.salesforce.com/en/credentials/platformappbuilder", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-App-Builder.png" },
-    { title: "AI Associate", url: "https://trailhead.salesforce.com/en/credentials/aiassociate", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/ai-associate.png?v=2" },
-    { title: "Salesforce Administrator", url: "https://trailhead.salesforce.com/en/credentials/administrator", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Administrator.png" },
-    { title: "Salesforce Associate", url: "https://trailhead.salesforce.com/en/credentials/associate", logo: "https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Associate.png" },
-    { title: "Process Automation Accredited Professional", url: "https://trailhead.salesforce.com/en/credentials/processautomationaccreditedprofessional", logo: "https://developer.salesforce.com/resources2/certification-site/images/2021-04_PLC-AP-Badge_Process_Automation_High-Res.png" }
-];
+// Certifications now live in src/config/certifications.ts so that the
+// gallery and the JSON-LD structured data always describe the same list.
 ---
 
 <section id="stack" class="w-full py-24 px-4 bg-white dark:bg-gray-700 relative overflow-hidden transition-colors duration-500">

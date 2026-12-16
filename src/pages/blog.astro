@@ -1,101 +1,86 @@
 ---
-import '../styles/global.css'; 
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+/**
+ * The blog has said "something big is coming" since January. An unfulfilled
+ * promise reads as an abandoned project, which is worse than no blog at all.
+ *
+ * Until posts exist, this page does something useful instead: it states what
+ * the writing will cover, and sends people to the channel where you actually
+ * publish today. It is noindex so an empty page cannot dilute the site.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
 
-import logoImg from '../assets/logo.png';
-import BackToTop from '../components/BackToTop.astro';
-
+const topics = [
+  {
+    title: 'Sharing and visibility, properly',
+    description:
+      'The model most orgs end up with, why it stops scaling, and how to reason about record access without guessing.',
+  },
+  {
+    title: 'Integrations that survive production',
+    description:
+      'Idempotency, retries, the outbox pattern, and the failure modes that only appear at volume.',
+  },
+  {
+    title: 'Agentforce without the theatre',
+    description:
+      'What it genuinely does on a normal org, what it costs, and the use cases worth saying no to.',
+  },
+];
 ---
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href={logoImg.src} />
-    <title>Impulsaforce | David Román - SeniorSalesforce Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-</head>
-    <Header />
-<main class="bg-white dark:bg-[#0a0a0a] text-gray-800 dark:text-gray-100 transition-colors" id="main-content">
-    <BackToTop />
-    
-    <section class="min-h-[80vh] dark:bg-gray-700 flex items-center justify-center relative overflow-hidden px-4">
-        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-sf-blue/10 rounded-full blur-[120px] -z-10"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-indigo-500/10 rounded-full blur-[120px] -z-10"></div>
+<BaseLayout
+  title={`Writing — ${site.person.name}`}
+  description="Notes on Salesforce architecture: sharing and visibility, integration patterns, and Agentforce in practice."
+  path="/blog"
+  indexable={false}
+  mainClass="bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 transition-colors"
+>
+  <section class="py-24 px-4">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-sf-blue font-bold tracking-[0.3em] uppercase text-[10px] lg:text-xs mb-4 opacity-80">
+        {site.community.name}
+      </p>
+      <h1 class="text-4xl md:text-5xl font-black text-sf-dark dark:text-white leading-[1.1] tracking-tight mb-6">
+        Notes on Salesforce architecture
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+        I am writing this in Spanish and English, because the good material on
+        Salesforce architecture is almost all in English and the Spanish-speaking
+        ecosystem deserves better than translated marketing copy.
+      </p>
+      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+        Nothing is published here yet. Until it is, I post regularly on LinkedIn —
+        that is the honest place to follow along.
+      </p>
 
-        <div class="max-w-2xl w-full text-center space-y-8 animate-fade-in">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sf-blue/10 border border-sf-blue/20 text-sf-blue text-xs font-bold uppercase tracking-widest mb-4">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sf-blue opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-sf-blue"></span>
-                </span>
-                En construcción
-            </div>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a
+          href={site.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 bg-sf-blue text-white rounded-xl font-semibold hover:bg-sf-dark transition-colors"
+        >
+          Follow on LinkedIn
+        </a>
+        <a
+          href="/#services"
+          class="inline-flex items-center gap-2 px-6 py-3.5 border-2 border-gray-200 dark:border-gray-700 text-sf-dark dark:text-white rounded-xl font-semibold hover:border-sf-blue transition-colors"
+        >
+          See the reviews
+        </a>
+      </div>
 
-            <h1 class="text-5xl md:text-7xl font-extrabold text-sf-dark dark:text-white leading-tight">
-                Algo grande está <br/>
-                <span class="text-transparent bg-clip-text text-sf-blue ">
-                    en camino
-                </span>
-            </h1>
-
-            <p class="text-lg text-gray-500 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
-                Estoy trabajando en el blog <span class="font-bold text-sf-dark dark:text-white">Impulsaforce</span> para ofrecerte el mejor contenido hispano de Salesforce. 
-            </p>
-        </div>
-    </section>
-</main>
-	<Footer />
-
-<script>
-// Cargar tema inmediatamente al inicio
-(function() {
-    const html = document.documentElement;
-    const storedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
-    
-    // Aplicar tema inicial
-    html.classList.toggle('dark', initialTheme === 'dark');
-    
-    // Cuando el DOM esté listo, configurar el botón
-    document.addEventListener('DOMContentLoaded', function() {
-        const toggleButton = document.getElementById('theme-toggle');
-        
-        if (toggleButton) {
-            toggleButton.addEventListener('click', function() {
-                const isDark = html.classList.contains('dark');
-                const newTheme = isDark ? 'light' : 'dark';
-                
-                // Cambiar clase
-                html.classList.toggle('dark', !isDark);
-                
-                // Guardar preferencia
-                localStorage.setItem('theme', newTheme);
-                
-                // Actualizar iconos (si existen en el DOM)
-                const lightIcon = document.querySelector('.light-icon');
-                const darkIcon = document.querySelector('.dark-icon');
-                
-                if (lightIcon && darkIcon) {
-                    lightIcon.classList.toggle('hidden', newTheme === 'dark');
-                    darkIcon.classList.toggle('hidden', newTheme === 'light');
-                }
-            });
-            
-            // Inicializar iconos
-            const lightIcon = document.querySelector('.light-icon');
-            const darkIcon = document.querySelector('.dark-icon');
-            const isDark = html.classList.contains('dark');
-            
-            if (lightIcon && darkIcon) {
-                lightIcon.classList.toggle('hidden', isDark);
-                darkIcon.classList.toggle('hidden', !isDark);
-            }
-        }
-    });
-})();
-</script>
-</body>
-</html>
+      <div class="mt-20 pt-12 border-t border-gray-200 dark:border-gray-700">
+        <h2 class="text-2xl font-bold text-sf-dark dark:text-white mb-8">What it will cover</h2>
+        <ul class="space-y-8">
+          {topics.map((topic) => (
+            <li class="pl-6 border-l-2 border-sf-blue/30">
+              <h3 class="text-lg font-bold text-sf-dark dark:text-white mb-2">{topic.title}</h3>
+              <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{topic.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

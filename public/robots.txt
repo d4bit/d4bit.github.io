@@ -1,0 +1,5 @@
+# https://d4bit.github.io/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://d4bit.github.io/sitemap-index.xml

@@ -20,8 +20,23 @@ const marqueeItems = [...clients, ...clients];
 const logoHeight = "h-12"; // Puedes cambiar a h-10, h-12 o h-16 según necesites
 ---
 
-<section class="py-12 bg-gray-50 dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800 overflow-hidden">
-    <div class="relative flex">
+<section class="py-14 bg-gray-50 dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+        <h2 class="text-sm font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">
+            Brands I have delivered Salesforce work for
+        </h2>
+        <!--
+          Attribution matters here. These are end clients of the consultancies
+          that employed me, not my own clients. Stating that is what makes the
+          logos usable at all: it stays true, respects the NDAs, and still
+          carries the weight of the names.
+        -->
+        <p class="text-sm text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            Delivered as part of consulting teams at Omega CRM, Inetum and Sirocco Group.
+            Logos indicate projects worked on, not direct client relationships or endorsement.
+        </p>
+    </div>
+    <div class="relative flex marquee-mask">
         <div class="flex animate-marquee whitespace-nowrap items-center">
             {marqueeItems.map((client) => (
                 <div class="flex-shrink-0 mx-10 group flex items-center justify-center w-40"> 
@@ -52,5 +67,9 @@ const logoHeight = "h-12"; // Puedes cambiar a h-10, h-12 o h-16 según necesite
 
     .animate-marquee:hover {
         animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-marquee { animation: none; }
     }
 </style>
