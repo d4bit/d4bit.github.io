@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ClientMarquee from '../components/ClientMarquee.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import StackAndCertifications from '../components/StackAndCertifications.astro';
+import Projects from '../components/Projects.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+---
+<BaseLayout
+  title={t.homeTitle}
+  path="/"
+>
+  {/*
+    Order matters. The offer sits above the CV: a visitor decides whether you
+    solve their problem before they care where you have worked.
+  */}
+  <HeroSection />
+  <ClientMarquee />
+  <CaseStudies />
+  <StackAndCertifications />
+  <Projects />
+  <ContactForm />
+</BaseLayout>
