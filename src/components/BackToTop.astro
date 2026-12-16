@@ -1,5 +1,4 @@
 ---
-/** Botones flotantes: descargar el CV y volver arriba. Aparecen juntos al bajar. */
 import CvButton from './CvButton.astro';
 import { useI18n } from '../i18n';
 
@@ -15,7 +14,7 @@ const { t } = useI18n(Astro.currentLocale);
   <button
     id="back-to-top"
     type="button"
-    class="p-4 rounded-full bg-sf-blue text-white shadow-2xl shadow-sf-blue/30 border border-white/10 transition-all duration-300 hover:bg-sf-dark hover:-translate-y-1 active:scale-95 cursor-pointer"
+    class="btn btn-solid p-4 cursor-pointer"
     aria-label={t.backToTop}
   >
     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -37,6 +36,6 @@ const { t } = useI18n(Astro.currentLocale);
   update();
 
   document.getElementById('back-to-top')?.addEventListener('click', () => {
-    window.scrollTo({ top: 0 }); // suave o directo, según html { scroll-behavior }
+    window.scrollTo({ top: 0 });
   });
 </script>

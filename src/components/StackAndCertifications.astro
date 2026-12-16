@@ -9,26 +9,26 @@ const { t } = useI18n(Astro.currentLocale);
 type ThemeKey = 'cloud' | 'sfDev' | 'logic' | 'web';
 
 const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
-    { name: "Sales Cloud", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJM0K9gRRQ5NkZAt4krbMQz1PumLjEb3N8dg&s", theme: "cloud" },
-    { name: "Service Cloud", logo: "https://cdn.worldvectorlogo.com/logos/salesforce-service-cloud.svg", theme: "cloud" },
-    { name: "Field Service Cloud", logo: "https://cdn.prod.website-files.com/62ab14c60bfc7da7685ed1fb/652d1e4c8404dd7d3f4b6a18_unnamed-removebg-preview.png", theme: "cloud" },
-    { name: "Experience Cloud", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqLrI3yh9TdQUIUCtFvjAP0dM1AIyQGug0yg&s", theme: "cloud" },
-    { name: "Data Cloud", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8AmVBtmz6ljV5jrgKTx5Gh-h5LduKiRXGug&s", theme: "cloud" },
-    { name: "Agentforce", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC_QFbTFMasUfnuKan4pWGlVr4700Fo7_9-w&s", theme: "cloud" },
-    { name: "Apex", logo: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg", theme: "sfDev" },
-    { name: "LWC", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIzBuTefuhQLcRcXbp6ihCN2kQ4GAeHRSEEQ&s", theme: "sfDev" },
-    { name: "Flows", logo: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg", theme: "sfDev" },
-    { name: "SOQL", logo: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg", theme: "sfDev" },
-    { name: "Copado", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm-tpuvrVWvqmVznvmAx0PisAKZWqZUvi6lA&s", theme: "sfDev" },
-    { name: t.stack.integrations, logo: "https://www.vectorlogo.zone/logos/mulesoft/mulesoft-icon.svg", theme: "sfDev" },
-    { name: "JavaScript", logo: "https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg", theme: "logic" },
-    { name: "Node.js", logo: "https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg", theme: "logic" },
-    { name: "Python", logo: "https://www.vectorlogo.zone/logos/python/python-icon.svg", theme: "logic" },
-    { name: "NPM", logo: "https://www.vectorlogo.zone/logos/npmjs/npmjs-icon.svg", theme: "logic" },
-    { name: "Astro", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5KhCojo9MAD9u7-vbHjYYFzD69By9d-PWcw&s", theme: "web" },
-    { name: "VueJS", logo: "https://www.vectorlogo.zone/logos/vuejs/vuejs-icon.svg", theme: "web" },
-    { name: "Tailwind CSS", logo: "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg", theme: "web" },
-    { name: "CSS", logo: "https://www.vectorlogo.zone/logos/w3_css/w3_css-icon.svg", theme: "web" }
+    { name: "Sales Cloud", logo: "/logos/brands/sales-cloud.webp", theme: "cloud" },
+    { name: "Service Cloud", logo: "/logos/brands/service-cloud.webp", theme: "cloud" },
+    { name: "Field Service Cloud", logo: "/logos/brands/field-service-cloud.webp", theme: "cloud" },
+    { name: "Experience Cloud", logo: "/logos/brands/experience-cloud.webp", theme: "cloud" },
+    { name: "Data Cloud", logo: "/logos/brands/data-cloud.webp", theme: "cloud" },
+    { name: "Agentforce", logo: "/logos/brands/agentforce.webp", theme: "cloud" },
+    { name: "Apex", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
+    { name: "LWC", logo: "/logos/brands/lwc.webp", theme: "sfDev" },
+    { name: "Flows", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
+    { name: "SOQL", logo: "/logos/brands/salesforce.webp", theme: "sfDev" },
+    { name: "Copado", logo: "/logos/brands/copado.webp", theme: "sfDev" },
+    { name: t.stack.integrations, logo: "/logos/brands/mulesoft.webp", theme: "sfDev" },
+    { name: "JavaScript", logo: "/logos/brands/javascript.webp", theme: "logic" },
+    { name: "Node.js", logo: "/logos/brands/node-js.webp", theme: "logic" },
+    { name: "Python", logo: "/logos/brands/python.webp", theme: "logic" },
+    { name: "NPM", logo: "/logos/brands/npm.webp", theme: "logic" },
+    { name: "Astro", logo: "/logos/brands/astro.webp", theme: "web" },
+    { name: "VueJS", logo: "/logos/brands/vuejs.webp", theme: "web" },
+    { name: "Tailwind CSS", logo: "/logos/brands/tailwind-css.webp", theme: "web" },
+    { name: "CSS", logo: "/logos/brands/css.webp", theme: "web" }
 ];
 
 const categories: { id: ThemeKey; label: string }[] = [
@@ -42,9 +42,6 @@ const groupedStack = categories.map(cat => ({
     ...cat,
     items: techStack.filter(tech => tech.theme === cat.id)
 }));
-
-// Certifications now live in src/config/certifications.ts so that the
-// gallery and the JSON-LD structured data always describe the same list.
 ---
 
 <section id="stack" class="w-full py-24 px-4 bg-white dark:bg-gray-700 relative overflow-hidden transition-colors duration-500">
@@ -66,7 +63,7 @@ const groupedStack = categories.map(cat => ({
         
         <div>
             <h2 data-reveal="title" class="text-3xl font-bold mb-8 text-sf-dark dark:text-white flex items-center gap-3">
-                <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span> {t.stack.title}
+                <span class="rule w-8 h-1 shrink-0 bg-sf-blue rounded-full"></span> {t.stack.title}
                 <Doodle name="arrow" class="w-20 sm:w-24 -mt-3 -mb-8 sm:ml-2" />
             </h2>
             <div class="space-y-10 mb-20">
@@ -78,7 +75,7 @@ const groupedStack = categories.map(cat => ({
                         <div data-reveal="tags" class="flex flex-wrap gap-3">
                             {group.items.map((tech, i) => (
                                 <span style={`--i:${i}`} class={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl font-medium text-xs transition-all shadow-sm border hover:border-sf-blue hover:-translate-y-1 cursor-default bg-sf-mist text-sf-dark border-sf-sky/40 dark:bg-gray-800 dark:text-white dark:border-gray-600`}>
-                                    <img src={tech.logo} alt="" loading="lazy" decoding="async" class="w-4 h-4 object-contain flex-shrink-0" />
+                                    <img src={tech.logo} alt="" width="16" height="16" loading="lazy" decoding="async" class="w-4 h-4 object-contain flex-shrink-0" />
                                     {tech.name}
                                 </span>
                             ))}
@@ -87,13 +84,13 @@ const groupedStack = categories.map(cat => ({
                 ))}
             </div>
             
-            <div id="certifications" class="flex justify-between items-center mb-8 scroll-mt-28">
-                <h2 data-reveal="title" class="text-3xl font-bold text-sf-dark dark:text-white flex items-center gap-3">
-                    <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span>
-                    <span>{t.certifications.title} <span class="relative inline-block sm:ml-1.5">({certifications.length})<Doodle name="circle" class="absolute left-1/2 top-1/2 w-[138%] max-w-none -translate-x-1/2 -translate-y-1/2" /></span></span>
+            <div id="certifications" class="flex flex-wrap justify-between items-center gap-x-4 gap-y-3 mb-8 scroll-mt-28">
+                <h2 data-reveal="title" class="text-2xl sm:text-3xl font-bold text-sf-dark dark:text-white flex items-center gap-3">
+                    <span class="rule w-8 h-1 shrink-0 bg-sf-blue rounded-full"></span>
+                    <span class="text-balance">{t.certifications.title} <span class="relative inline-block ml-1.5 sm:ml-2">({certifications.length})<Doodle name="circle" class="absolute left-1/2 top-1/2 w-[138%] max-w-none -translate-x-1/2 -translate-y-1/2" /></span></span>
                 </h2>
                 <button id="toggle-certs" type="button" aria-expanded="false" aria-controls="cert-full-list" class="group text-xs font-bold uppercase tracking-widest text-sf-blue dark:text-sf-light flex items-center gap-2 outline-none cursor-pointer">
-                    <span id="btn-text" data-open={t.certifications.open} data-close={t.certifications.close}>{t.certifications.open}</span>
+                    <span class="whitespace-nowrap" id="btn-text" data-open={t.certifications.open} data-close={t.certifications.close}>{t.certifications.open}</span>
                     <svg id="btn-icon" class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -153,7 +150,7 @@ const groupedStack = categories.map(cat => ({
 
     btn.addEventListener('click', () => {
         const open = btn.getAttribute('aria-expanded') !== 'true';
-        const from = panel.offsetHeight; // a media animación, la altura que se ve
+        const from = panel.offsetHeight;
         panel.getAnimations().forEach((animation) => animation.cancel());
 
         belt.classList.toggle('hidden', open);
@@ -164,7 +161,6 @@ const groupedStack = categories.map(cat => ({
         icon.classList.toggle('rotate-180', open);
         if (calm.matches) return;
 
-        // El panel crece o encoge hasta su nueva altura, y lo de abajo lo acompaña.
         panel.animate(
             [{ height: `${from}px`, overflow: 'clip' }, { height: `${panel.offsetHeight}px`, overflow: 'clip' }],
             { duration: open ? 600 : 400, easing },
@@ -193,7 +189,6 @@ const groupedStack = categories.map(cat => ({
         100% { transform: translateY(-50%); }
     }
 
-    /* Sin movimiento, la lista se recorre a mano. */
     @media (prefers-reduced-motion: reduce) {
         .animate-vertical-scroll { animation: none; }
         #cert-scroll-container { overflow-y: auto; }

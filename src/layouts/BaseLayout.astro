@@ -1,9 +1,4 @@
 ---
-/**
- * Single <head> for the whole site. Previously index.astro and blog.astro each
- * carried their own hand-rolled head, which is how the site ended up with no
- * description, no social cards, no canonical and two different <title> typos.
- */
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -11,14 +6,14 @@ import BackToTop from '../components/BackToTop.astro';
 import { site, analytics } from '../config/site';
 import { useI18n, localePath } from '../i18n';
 import { certifications } from '../config/certifications';
+import { getImage } from 'astro:assets';
 import logoImg from '../assets/logo.png';
+import portraitImg from '../assets/portrait.jpg';
 
 interface Props {
   title: string;
   description?: string;
-  /** Page path without the language prefix, e.g. "/" or "/blog". */
   path?: string;
-  /** Set false on pages that should stay out of the index. */
   indexable?: boolean;
   mainClass?: string;
 }
@@ -35,20 +30,24 @@ const {
 
 const canonical = new URL(href(path), site.url).href;
 const alternates = (['en', 'es'] as const).map((code) => ({ code, url: new URL(localePath(path, code), site.url).href }));
-const ogImage = new URL(t.socialCard, site.url).href;
+const ogImage = new URL('/share-card.jpg', site.url).href;
+const photo = await getImage({ src: portraitImg, width: 800, format: 'jpg' });
+const icon = await getImage({ src: logoImg, width: 96, height: 96, format: 'png' });
 
-/**
- * Person schema. This is what lets a search engine understand that "David
- * Román" is a Salesforce architect rather than one of the many other people
- * with this name — the reason nothing of yours currently ranks.
- */
-const personSchema = {
-  '@context': 'https://schema.org',
+const INTER = 'https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2';
+const fontFaces = [400, 600, 800]
+  .map((weight) => `@font-face{font-family:Inter;font-style:normal;font-weight:${weight};font-display:swap;src:url(${INTER}) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}`)
+  .concat('@font-face{font-family:"Inter fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}')
+  .join('');
+
+const person = {
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.person.name,
   alternateName: site.person.legalName,
   url: site.url,
-  image: new URL('/social-card.jpg', site.url).href,
+  image: new URL(photo.src, site.url).href,
+  description: t.metaDescription,
   jobTitle: site.person.role,
   email: `mailto:${site.person.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'ES' },
@@ -73,6 +72,17 @@ const personSchema = {
     recognizedBy: { '@type': 'Organization', name: 'Salesforce' },
   })),
 };
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.person.name, inLanguage: ['en', 'es'], publisher: { '@id': person['@id'] } },
+    path === '/' && indexable
+      ? { '@type': 'ProfilePage', '@id': `${canonical}#page`, url: canonical, name: title, description, inLanguage: lang, isPartOf: { '@id': `${site.url}/#website` }, mainEntity: { '@id': person['@id'] } }
+      : { '@type': 'WebPage', url: canonical, name: title, description, inLanguage: lang, isPartOf: { '@id': `${site.url}/#website` } },
+    person,
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -84,13 +94,12 @@ const personSchema = {
   <link rel="canonical" href={canonical} />
   {alternates.map(({ code, url }) => <link rel="alternate" hreflang={code} href={url} />)}
   <link rel="alternate" hreflang="x-default" href={alternates[0].url} />
-  {!indexable && <meta name="robots" content="noindex, follow" />}
+  <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
   <meta name="author" content={site.person.name} />
   <meta name="theme-color" content="#032d60" />
-  <link rel="icon" type="image/png" href={logoImg.src} />
+  <link rel="icon" type="image/png" sizes="96x96" href={icon.src} />
   <link rel="sitemap" href="/sitemap-index.xml" />
 
-  {/* Social cards. Without these, every link you share on LinkedIn renders as a bare URL. */}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.person.name} />
   <meta property="og:url" content={canonical} />
@@ -102,16 +111,16 @@ const personSchema = {
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={`${site.person.name} — ${site.person.role}`} />
   <meta property="og:locale" content={t.ogLocale} />
+  <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_ES'} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href={INTER} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontFaces}></style>
 
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
 
   {analytics.cloudflareToken && (
     <script
@@ -123,13 +132,11 @@ const personSchema = {
   )}
 
   <script is:inline>
-    // Applied before paint so the theme never flashes.
     (function () {
       try {
         var stored = localStorage.getItem('theme');
         document.documentElement.classList.toggle('dark', stored === 'dark');
       } catch (e) {
-        /* private mode: fall through to light */
       }
     })();
   </script>
@@ -148,7 +155,6 @@ const personSchema = {
   </main>
   <Footer />
 
-  {/* Avance de lectura: se llena de izquierda a derecha al bajar. */}
   <div
     id="scroll-progress"
     class="fixed inset-x-0 bottom-0 z-[60] h-1 bg-sf-blue origin-left scale-x-0 pointer-events-none"
@@ -165,7 +171,6 @@ const personSchema = {
       try {
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
       } catch (e) {
-        /* ignore */
       }
       document.querySelector('.light-icon')?.classList.toggle('hidden', isDark);
       document.querySelector('.dark-icon')?.classList.toggle('hidden', !isDark);

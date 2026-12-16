@@ -1,10 +1,3 @@
-/**
- * Salesforce credentials. Shared between the certifications gallery and the
- * JSON-LD in BaseLayout, so the structured data can never drift from the page.
- *
- * `tier: 'architect'` marks the architect-level credentials.
- */
-
 export interface Certification {
   title: string;
   url: string;

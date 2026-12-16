@@ -9,7 +9,7 @@ const experiences = [
         role: "Salesforce Developer",
         company: "SIROCCO GROUP",
         period: `12/2025 - ${t.experience.present}`,
-        logo: "https://pbcdn1.podbean.com/imglogo/image-logo/8941019/sirocco_logo_02.png",
+        logo: "/logos/brands/sirocco.webp",
         description: t.experience.sirocco,
         isCurrent: true
     },
@@ -25,7 +25,7 @@ const experiences = [
         role: "Technical Lead",
         company: "OMEGA CRM CONSULTING",
         period: "12/2024 - 06/2025",
-        logo: "https://cepyme500.s3.eu-west-1.amazonaws.com/ed8451dbeaad36312559934dc8f6eabb.png",
+        logo: "/logos/brands/omega-crm.webp",
         description: t.experience.omegaLead,
         isCurrent: false
     },
@@ -33,7 +33,7 @@ const experiences = [
         role: "Technical Consultant & Developer",
         company: "OMEGA CRM CONSULTING",
         period: "01/2023 - 11/2024",
-        logo: "https://cepyme500.s3.eu-west-1.amazonaws.com/ed8451dbeaad36312559934dc8f6eabb.png",
+        logo: "/logos/brands/omega-crm.webp",
         description: t.experience.omegaConsultant,
         isCurrent: false
     },
@@ -41,7 +41,7 @@ const experiences = [
         role: "Salesforce Developer",
         company: "OMEGA CRM CONSULTING",
         period: "03/2022 - 01/2023",
-        logo: "https://cepyme500.s3.eu-west-1.amazonaws.com/ed8451dbeaad36312559934dc8f6eabb.png",
+        logo: "/logos/brands/omega-crm.webp",
         description: t.experience.omegaDeveloper,
         isCurrent: false
     }
@@ -66,7 +66,7 @@ const experiences = [
                         <div class="job-body">
                         <div class="flex items-start gap-4">
                             <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-gray-800 rounded-xl border border-sf-sky/30 dark:border-gray-700 shadow-sm overflow-hidden p-1 group-hover:border-sf-blue/50 transition-colors">
-                                <img loading="lazy" decoding="async" src={job.logo} alt={job.company} class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500" />
+                                <img loading="lazy" decoding="async" src={job.logo} alt={job.company} width="48" height="48" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500" />
                             </div>
 
                             <div class="flex flex-col">
@@ -75,7 +75,7 @@ const experiences = [
                                 </h3>
                                 
                                 <p class="text-sf-blue dark:text-sf-light font-semibold text-sm mt-1">
-                                    {job.company} <span class="mx-1 text-sf-sky dark:text-gray-600">|</span> <span class="text-gray-500 dark:text-gray-400 font-medium">{job.period}</span>
+                                    {job.company} <span class="mx-1 text-sf-sky dark:text-gray-600" aria-hidden="true">|</span> <span class="text-gray-600 dark:text-gray-400 font-medium">{job.period}</span>
                                 </p>
                             </div>
                         </div>

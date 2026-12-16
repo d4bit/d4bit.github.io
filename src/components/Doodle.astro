@@ -1,9 +1,4 @@
 ---
-/**
- * Trazos a mano, de la misma familia que los de la portada: pincel grueso azul
- * claro y línea fina azul. Son decorativos y se dibujan al entrar en pantalla
- * (data-reveal="wave", en motion.ts). Tamaño y posición se dan con `class`.
- */
 interface Props {
   name: 'arrow' | 'circle' | 'scribble' | 'loops' | 'underline' | 'plane' | 'waves' | 'sparks';
   class?: string;
@@ -17,15 +12,12 @@ const loops = (y: number) => `M-10 ${y} C40 ${y - 46} 96 ${y - 44} 108 ${y - 10}
 const wave = (y: number) => `M2 ${y} q 13 -18 26 0 ${'t 26 0 '.repeat(11)}`;
 
 const doodles = {
-  // Sale del título, da una vuelta y señala a las etiquetas.
   arrow: { box: '0 0 120 70', width: 2.5, tone: LINE, paths: ['M4 30 C24 10 54 8 62 26 C68 42 44 48 44 32 C44 12 88 6 101 54', 'M89 45 L102 58 L111 41'] },
-  // Vuelta y pico alrededor de una cifra.
   circle: { box: '0 0 120 70', width: 3, tone: LINE, paths: ['M84 8 C48 0 8 12 6 36 C4 60 48 68 78 62 C108 56 120 38 110 22 C100 7 64 3 36 12'] },
   scribble: { box: '0 0 160 120', width: 9, tone: BRUSH, paths: ['M6 96 C34 78 62 52 74 46 C80 60 52 84 62 92 C84 78 104 40 116 30 C122 48 92 88 100 98 C122 78 140 34 154 8'] },
   loops: { box: '0 0 412 76', width: 1.5, tone: LINE, paths: [loops(50), loops(56)] },
   underline: { box: '0 0 260 26', width: 8, tone: BRUSH, paths: ['M6 15 C70 5 170 4 252 9 C190 10 120 14 78 21'] },
   plane: { box: '0 0 300 110', width: 2.5, tone: LINE, paths: ['M6 88 C60 104 120 92 138 58 C150 30 112 16 106 44 C98 84 196 88 266 36'] },
-  // Tres destellos, para lo que hay que mirar.
   sparks: { box: '0 0 60 60', width: 6, tone: BRUSH, paths: ['M10 18 L12 4', 'M28 26 L44 10', 'M38 44 L55 42'] },
   waves: { box: '0 0 318 34', width: 1.5, tone: LINE, paths: [wave(14), wave(20)] },
 };
@@ -35,7 +27,6 @@ const { box, width, tone, paths } = doodles[name];
 <svg data-reveal="wave" class:list={['pointer-events-none h-auto overflow-visible', tone, className]} viewBox={box} fill="none" stroke="currentColor" stroke-width={width} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {name === 'plane' ? (
     <>
-      {/* La estela es discontinua: la máscara es lo que se dibuja. */}
       <mask id="plane-trail" maskUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="130">
         <path class="wave-line" pathLength="1" d={paths[0]} stroke="#fff" stroke-width="10" />
       </mask>

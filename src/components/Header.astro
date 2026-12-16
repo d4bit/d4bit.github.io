@@ -1,18 +1,11 @@
 ---
-/**
- * Brand hierarchy fix: "David Román" is the name that sells the service, so it
- * leads. ImpulsaForce is the community brand and sits underneath it as a
- * descriptor — not as the site's identity.
- *
- * Sticky, so the CV download is reachable from anywhere on the page.
- */
+import { Image } from 'astro:assets';
 import logoImg from '../assets/logo.png';
 import CvButton from './CvButton.astro';
 import { site } from '../config/site';
 import { useI18n, localePath } from '../i18n';
 
 interface Props {
-  /** Ruta sin idioma, para enlazar la misma página en el otro. */
   path: string;
 }
 
@@ -26,7 +19,7 @@ const languages = [
 const navigation = [
   { label: t.nav.home, href: href('/'), current: path === '/' },
   { label: t.nav.experience, href: href('/#experience'), current: false },
-  { label: t.nav.blog, href: href('/blog'), current: path === '/blog' },
+  { label: t.nav.blog, href: href('/blog/'), current: path === '/blog/' },
 ];
 ---
 <div id="app-header">
@@ -35,7 +28,7 @@ const navigation = [
       <div class="flex justify-between items-center h-20 gap-2 sm:gap-4">
 
         <a href={href('/')} class="flex-shrink-0 flex items-center gap-3 group" aria-label={`${site.person.name} — ${t.nav.home.toLowerCase()}`}>
-          <img src={logoImg.src} alt="" width="40" height="40" class="hidden min-[370px]:block w-10 h-10 object-contain transition-transform group-hover:scale-105" />
+          <Image src={logoImg} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" class="hidden min-[370px]:block w-10 h-10 object-contain transition-transform group-hover:scale-105" />
           <span class="flex flex-col leading-none">
             <span class="font-bold text-lg lg:text-xl text-sf-dark dark:text-white tracking-tight">
               David Román
@@ -134,13 +127,12 @@ const navigation = [
 </script>
 
 <style>
-  /* Rayita bajo la página actual; al pasar el ratón se traza en las demás. */
   .nav-link::after {
     content: '';
     position: absolute;
     left: 0;
     bottom: -2px;
-    width: 1rem;
+    right: 0;
     height: 2px;
     border-radius: 2px;
     background: var(--sf-blue);
@@ -150,7 +142,6 @@ const navigation = [
   }
   .nav-link:hover::after, .nav-link[aria-current]::after { transform: none; }
 
-  /* El menú se despliega desde la cabecera y las tres rayas pasan a ser un aspa. */
   #mobile-menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease-in; }
   #mobile-menu[data-open] { grid-template-rows: 1fr; transition: grid-template-rows 0.4s var(--ease-out); }
   @media (min-width: 48rem) { #mobile-menu { display: none; } }
