@@ -25,22 +25,23 @@ const marqueeItems = [...clients, ...clients];
 const logoHeight = "h-12"; // Puedes cambiar a h-10, h-12 o h-16 según necesites
 ---
 
-<section class="py-14 bg-gray-50 dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800 overflow-hidden">
+<section class="py-14 bg-white dark:bg-gray-900 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
-        <h2 class="text-sm font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">
+        <h2 class="text-sm font-bold text-gray-500 uppercase tracking-[0.2em] mb-3">
             {t.clients}
         </h2>
     </div>
     <div class="relative flex marquee-mask" data-loop>
         <div data-belt class="flex animate-marquee whitespace-nowrap items-center">
             {marqueeItems.map((client) => (
-                <div class="flex-shrink-0 mx-10 group flex items-center justify-center w-40"> 
+                <div class="brand relative isolate flex-shrink-0 mx-10 group flex items-center justify-center w-40"> 
                     <img 
                         src={client.logo} 
                         alt={client.name} 
                         title={client.name}
                         loading="lazy"
-                        class={`${logoHeight} ${client.tone ?? ''} w-auto max-w-[140px] object-contain grayscale opacity-55 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-200 dark:invert-0 transition-all duration-500 cursor-pointer filter`}
+                        decoding="async"
+                        class={`${logoHeight} ${client.tone ?? ''} w-auto max-w-[140px] object-contain grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-200 dark:invert-0 transition-all duration-500 cursor-pointer filter`}
                     />
                 </div>
             ))}
@@ -49,6 +50,22 @@ const logoHeight = "h-12"; // Puedes cambiar a h-10, h-12 o h-16 según necesite
 </section>
 
 <style>
+    /* Gris con un punto de azul: un velo noche que solo tiñe lo oscuro. Se va al pasar el ratón. */
+    .brand { background: #fff; }
+    .brand::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--sf-dark);
+        mix-blend-mode: screen;
+        opacity: 0.75;
+        pointer-events: none;
+        transition: opacity 0.5s;
+    }
+    .brand:hover::after { opacity: 0; }
+    :global(.dark) .brand { background: none; }
+    :global(.dark) .brand::after { display: none; }
+
     @keyframes marquee {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }

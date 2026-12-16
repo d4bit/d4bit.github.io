@@ -1,186 +1,301 @@
 ---
-/** Portada: presentación a la izquierda; foto, mascotas y datos a la derecha. */
+/**
+ * Portada. A la izquierda, presentación y cifras; a la derecha, el retrato en
+ * un hexágono, las mascotas delante y la insignia con el rango de Trailhead.
+ */
 import { Image } from 'astro:assets';
-import profileImg from '../assets/portrait.jpg';
+import portrait from '../assets/portrait-cutout.webp';
 import bear from '../assets/mascots/bear.webp';
 import astronaut from '../assets/mascots/astro.webp';
 import foxAndFriend from '../assets/mascots/fox-and-friend.webp';
+import allStar from '../assets/all-star-ranger.png';
+import CvButton from './CvButton.astro';
+import Doodle from './Doodle.astro';
+import SocialIcons from './SocialIcons.astro';
+import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
-const { t, cv, href } = useI18n(Astro.currentLocale);
+const { t, href } = useI18n(Astro.currentLocale);
+
+const stats = [
+  { value: '+5', label: t.hero.years },
+  { value: '+30', label: t.hero.projects },
+];
+
+/** Onda de n crestas, para la línea doble bajo las cifras. */
+const squiggle = (y: number) => `M2 ${y} q 13 -18 26 0 ${'t 26 0 '.repeat(11)}`;
+
+/**
+ * Olas del fondo, de atrás adelante. Cada dibujo son dos periodos iguales: al
+ * avanzar justo la mitad de su ancho, el bucle no tiene costura.
+ */
+const wavePath = (y: number, a: number) => {
+  const period = (x: number) => `C${x + 240} ${y - a} ${x + 480} ${y - a} ${x + 720} ${y}S${x + 1200} ${y + a} ${x + 1440} ${y}`;
+  return `M0 ${y}${period(0)}${period(1440)}V340H0Z`;
+};
+const waves = [
+  { opacity: 0.3, d: wavePath(80, 85), time: 26, from: -9, way: 'reverse' },
+  { opacity: 0.4, d: wavePath(165, 70), time: 20, from: -3, way: 'normal' },
+  { opacity: 0.65, d: wavePath(250, 50), time: 14, from: -8, way: 'normal' },
+];
 ---
 <section
   id="home"
   data-loop
-  class="pt-24 lg:pt-0 min-h-screen flex items-center pb-12 relative overflow-hidden transition-colors duration-500 bg-white dark:bg-[#0a0a0a]"
+  class="relative overflow-hidden flex items-center bg-sf-mist dark:bg-[#0a0a0a] py-10 lg:py-8 lg:min-h-[calc(100svh-5rem)]"
 >
-  <div class="absolute inset-0 z-0 pointer-events-none hero-grid" aria-hidden="true"></div>
-  <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-sf-blue/10 rounded-full blur-[140px] pointer-events-none" aria-hidden="true"></div>
+  {/* Olas del fondo, a juego con la del pie. Sobran por los lados para poder mecerse. */}
+  <div class="absolute inset-x-0 -bottom-4 h-64 lg:h-[21rem] text-sf-sky" aria-hidden="true">
+    {waves.map(({ d, opacity, time, from, way }) => (
+      <svg class="swell absolute left-0 inset-y-0 h-full" style={`opacity:${opacity}; --time:${time}s; --from:${from}s; --way:${way}`} viewBox="0 0 2880 340" preserveAspectRatio="none" fill="currentColor"><path d={d} /></svg>
+    ))}
+  </div>
+  <div class="relative max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
 
-  <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10">
+    <div class="order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+      <p class="line flex items-center gap-3 text-sm font-semibold tracking-wide text-sf-dark dark:text-white/80">
+        <span class="kicker-rule" aria-hidden="true"></span>
+        {t.hero.kicker}
+      </p>
 
-        <div class="space-y-6 lg:space-y-8 z-10 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">            
-            <div class="space-y-2">
-                <p class="line text-sf-blue font-bold tracking-[0.3em] uppercase text-[10px] lg:text-xs mb-4 opacity-80">{t.hero.kicker}</p>
-                <h1 class="flex flex-col">
-                    <span style="--i:1" class="line text-4xl lg:text-6xl font-black text-sf-dark dark:text-white tracking-tight leading-none transition-colors inline-flex items-center gap-3 justify-center lg:justify-start">
-                        David Román
-                    </span>
-                    <span style="--i:2" class="line mt-3 lg:mt-4 text-lg lg:text-2xl text-sf-blue dark:text-sf-light uppercase">
-                       Salesforce Architect
-                    </span>
-                </h1>
-            </div>
+      <h1 class="mt-5 flex flex-col">
+        <span style="--i:1" class="line text-[2.6rem] min-[370px]:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-sf-dark dark:text-white tracking-tight leading-none">
+          David Román
+        </span>
+        <span style="--i:2" class="line mt-3 text-2xl lg:text-4xl font-semibold text-sf-blue dark:text-sf-light tracking-tight">
+          Salesforce Architect
+        </span>
+      </h1>
 
-            <div class="max-w-lg space-y-4 lg:space-y-6">
-                <p style="--i:3" class="line text-base lg:text-lg text-gray-600 dark:text-white/70 leading-relaxed border-l-0 lg:border-l-4 border-sf-blue pl-0 lg:pl-4 transition-colors">
-                    {t.hero.intro}
-                </p>
-                
-                <p style="--i:4" class="line text-sm lg:text-md text-gray-500 dark:text-white/60 italic pl-0 lg:pl-4">
-                    🚀 {t.hero.founder[0]} <a href={href('/blog')} class="text-sf-blue font-bold hover:underline">Impulsaforce</a>{t.hero.founder[1]}
-                </p>
-            </div>
+      <div class="mt-6 max-w-lg lg:max-w-md xl:max-w-lg space-y-3">
+        <p style="--i:3" class="line text-base lg:text-lg text-gray-600 dark:text-white/70 leading-relaxed">
+          {t.hero.intro}
+        </p>
+        <p style="--i:4" class="line text-sm text-gray-600 dark:text-white/60">
+          {t.hero.founder[0]} <a href={href('/blog')} class="text-sf-blue font-bold hover:underline">Impulsaforce</a>{t.hero.founder[1]}
+        </p>
+      </div>
 
-            <div style="--i:5" class="line flex flex-wrap gap-4 pt-2 justify-center lg:justify-start">
-                <a href={cv} 
-                    download={t.cvFile} class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-dark text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg transition-all transform hover:-translate-y-1 text-sm lg:text-base">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
-                    {t.downloadCv}
-                </a>
-
-                <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-blue text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg hover:shadow-sf-blue/30 transition-all transform hover:-translate-y-1 text-sm lg:text-base">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                    {t.hero.contact}
-                </a>
-            </div>
-        </div>
-
-    <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
-      <div class="relative w-[240px] sm:w-[300px] md:w-[400px] lg:w-[430px] aspect-[4/5]">
-
-        <Image
-          src={profileImg}
-          alt={t.hero.photoAlt}
-          widths={[480, 860, 1122]}
-          sizes="(min-width: 1024px) 430px, (min-width: 768px) 400px, 300px"
-          loading="eager"
-          fetchpriority="high"
-          class="portrait w-full h-full object-cover rounded-[2rem] lg:rounded-[2.5rem] shadow-2xl relative z-10 ring-1 ring-black/5 dark:ring-white/10"
-        />
-
-        {/* Mascotas de Salesforce, de pie sobre el borde inferior de la foto. */}
-        <div class="absolute inset-x-0 -bottom-[4%] h-0 z-20 mascots" aria-hidden="true">
-          <span data-reveal="mascot" class="mascot bear absolute bottom-0 -left-[5%] w-[29%]" style="--n:0">
-            <Image src={bear} alt="" widths={[240, 404]} sizes="125px" loading="eager" class="w-full h-auto" />
+      <div style="--i:5" class="line mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+        <a href="#contact" class="cta light-edge">
+          <span class="edge" aria-hidden="true"></span>
+          <span class="shine" aria-hidden="true"></span>
+          {t.hero.contact}
+          <span class="plane-box" aria-hidden="true">
+            <svg class="plane text-sf-blue" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" /></svg>
           </span>
-          <span data-reveal="mascot" class="mascot fox absolute bottom-0 -right-[4%] w-[47%]" style="--n:2">
-            <Image src={foxAndFriend} alt="" widths={[400, 667]} sizes="205px" loading="eager" class="w-full h-auto" />
-          </span>
-          <span data-reveal="mascot" class="mascot astro absolute -bottom-2 left-[26%] w-[22%]" style="--n:1">
-            <Image src={astronaut} alt="" widths={[200, 311]} sizes="95px" loading="eager" class="w-full h-auto" />
-          </span>
-        </div>
+        </a>
+        <CvButton class="inline-flex h-14 px-4 sm:px-7" />
+      </div>
 
-        <div style="--n:0" data-reveal="chip" class="chip absolute -top-4 -left-6 lg:-top-6 lg:-left-10 z-20 bg-white/95 dark:bg-gray-800 p-3 lg:p-4 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700">
-          <p data-count class="text-2xl lg:text-3xl font-black leading-none text-sf-blue tabular-nums">+5</p>
-          <p class="text-[8px] lg:text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase mt-1 tracking-tight leading-tight">
-            {t.hero.years[0]}<br />{t.hero.years[1]}
-          </p>
-        </div>
+      <dl class="mt-10 lg:mt-12 flex gap-6 sm:gap-12">
+        {stats.map(({ value, label }, n) => (
+          <div data-reveal="stat" style={`--n:${n}`} class="stat flex flex-col-reverse justify-end">
+            <dt class="mt-1 text-xs sm:text-sm text-gray-600 dark:text-white/60">{label}</dt>
+            <dd data-count class="text-3xl lg:text-4xl font-semibold text-sf-dark dark:text-white tabular-nums leading-none">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
-        <div style="--n:1" data-reveal="chip" class="chip absolute -top-6 -right-11 lg:top-8 lg:-right-12 z-30 bg-gray-900 dark:bg-sf-blue text-white p-3 lg:p-5 rounded-xl lg:rounded-2xl shadow-2xl">
-          <p data-count class="text-2xl lg:text-4xl font-bold text-sf-blue dark:text-white mb-1 tabular-nums">13</p>
-          <p class="text-[9px] lg:text-xs font-medium text-blue-100 leading-tight uppercase tracking-wider">{t.hero.certs}</p>
-        </div>
+      <svg data-reveal="wave" class="squiggle mt-6 w-72 h-auto text-sf-blue" viewBox="0 0 318 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path class="wave-line" pathLength="1" d={squiggle(14)} />
+        <path class="wave-line" pathLength="1" d={squiggle(20)} />
+      </svg>
+    </div>
 
-        <div style="--n:3" data-reveal="chip" class="chip absolute top-[37%] -right-6 lg:top-[40%] lg:-right-10 z-20 bg-white dark:bg-gray-800 p-2 lg:p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 rotate-3">
-          <div class="text-center">
-            <p data-count class="text-lg lg:text-2xl font-bold text-sf-blue dark:text-sf-light tabular-nums">+30</p>
-            <p class="text-[8px] lg:text-[10px] text-gray-400 dark:text-gray-300 uppercase font-bold tracking-wider">{t.hero.projects}</p>
+    <div class="order-1 lg:order-2 flex flex-col items-center">
+      <div class="stage relative w-[15rem] min-[370px]:w-[17.5rem] sm:w-[22rem] lg:w-[27rem] xl:w-[30rem]">
+        <div class="hex-shadow">
+          <div class="hex relative w-full aspect-[420/460] overflow-hidden">
+            <Image
+              src={portrait}
+              alt={t.hero.photoAlt}
+              widths={[480, 800, 1112]}
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 430px, 350px"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="portrait absolute bottom-0 left-1/2 h-[93%] w-auto max-w-none"
+            />
           </div>
         </div>
 
-        <div style="--n:2" data-reveal="chip" class="chip absolute top-[40%] -left-12 lg:top-[38%] lg:-left-16 z-30 bg-white/95 dark:bg-gray-800/95 p-2 lg:p-3 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700 flex items-center gap-2 lg:gap-3">
-          <img
-            src="https://res.cloudinary.com/trailhead/image/upload/public-trailhead/assets/images/ranks/all-star-ranger.png"
-            alt=""
-            loading="lazy"
-            width="56"
-            height="56"
-            class="w-8 h-8 lg:w-14 lg:h-14 object-contain"
-          />
-          <div class="pr-1 lg:pr-2">
-            <p class="text-xs lg:text-sm font-bold text-sf-dark dark:text-white leading-none">All-Star</p>
-            <p class="text-[8px] lg:text-[10px] text-sf-blue font-extrabold uppercase tracking-tighter mt-1">Ranger</p>
-          </div>
+        <svg data-reveal="wave" class="scribble absolute -right-[9%] lg:-right-[13%] bottom-[26%] w-[34%] text-sf-sky" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="wave-line" pathLength="1" d="M6 96 C34 78 62 52 74 46 C80 60 52 84 62 92 C84 78 104 40 116 30 C122 48 92 88 100 98 C122 78 140 34 154 8" />
+        </svg>
+
+        <a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" aria-label={t.hero.sealLabel} class="seal absolute -left-[11%] lg:-left-[14%] top-[19%] w-[28%]">
+          <Image src={allStar} alt="" widths={[120, 240]} sizes="130px" loading="eager" decoding="sync" class="seal-badge w-full h-auto" />
+        </a>
+
+        {/* Certificaciones: un hexágono como el de la foto, con el filo de luz de los botones. */}
+        <a href="#certifications" data-reveal="certs" class="certs absolute -right-[12%] lg:-right-[8%] xl:-right-[13%] top-[9%] w-[35%] sm:w-[30%]">
+          <span class="certs-hex">
+            <span class="certs-edge" aria-hidden="true"><span class="edge"></span></span>
+            <span data-count class="certs-count">13</span>
+            <span class="certs-label">{t.hero.certs}</span>
+          </span>
+        </a>
+        <Doodle name="sparks" class="sparks absolute -right-[13%] lg:-right-[8%] xl:-right-[17%] top-[3%] w-[12%]" />
+
+        <div class="mascots absolute inset-x-0 bottom-0 h-0 z-20" aria-hidden="true">
+          <span class="ground absolute -bottom-3 -left-[10%] w-[50%] h-5"></span>
+          <span class="ground absolute -bottom-3 -right-[8%] w-[46%] h-5"></span>
+          <span data-reveal="mascot" class="mascot bear absolute bottom-0 -left-[8%] w-[25%]" style="--n:0">
+            <Image src={bear} alt="" widths={[240, 404]} sizes="120px" loading="eager" decoding="sync" class="w-full h-auto" />
+          </span>
+          <span data-reveal="mascot" class="mascot astro absolute -bottom-1.5 left-[18%] w-[18%]" style="--n:1">
+            <Image src={astronaut} alt="" widths={[200, 311]} sizes="86px" loading="eager" decoding="sync" class="w-full h-auto" />
+          </span>
+          <span data-reveal="mascot" class="mascot fox absolute bottom-0 -right-[7%] w-[41%]" style="--n:2">
+            <Image src={foxAndFriend} alt="" widths={[400, 667]} sizes="200px" loading="eager" decoding="sync" class="w-full h-auto" />
+          </span>
         </div>
+      </div>
+
+      <div class="socials mt-8">
+        <SocialIcons />
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .mascots img { filter: drop-shadow(0 6px 8px rgb(3 20 45 / 0.35)); }
+  .stage { --hexagon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 460' preserveAspectRatio='none'%3E%3Cpolygon points='210,24 396,128 396,332 210,436 24,332 24,128' stroke='%23000' stroke-width='48' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  /* En móvil no se comprimen: cada ola mide al menos 900 px. */
+  .swell { width: max(200%, 1800px); max-width: none; }
+  .kicker-rule { width: 3rem; height: 2px; background: var(--sf-blue); border-radius: 2px; }
+  .ground { background: radial-gradient(closest-side, color-mix(in srgb, var(--sf-dark) 28%, transparent), transparent); }
 
-  /* Self-contained grid, replacing the third-party background image. */
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, rgba(1, 118, 211, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(1, 118, 211, 0.07) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+  .hex, .certs-edge, .certs-hex::after {
+    mask: var(--hexagon) 0 0 / 100% 100% no-repeat;
   }
-  :global(.dark) .hero-grid {
-    background-image:
-      linear-gradient(to right, rgba(27, 150, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(27, 150, 255, 0.1) 1px, transparent 1px);
+  .hex {
+    background: radial-gradient(circle at 50% 30%, var(--sf-light), var(--sf-blue) 70%);
   }
+  .hex-shadow { position: relative; isolation: isolate; }
+  .hex-shadow::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hexagon) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--sf-dark) 22%, transparent)); }
+  .portrait { translate: -50% 0; }
+
+  /* Contactar: cristal, con el mismo filo de luz que el botón del CV. */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    color: var(--sf-dark);
+    font-weight: 700;
+    white-space: nowrap;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.45));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 22px -10px color-mix(in srgb, var(--sf-blue) 40%, transparent);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  .cta:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 18px 30px -10px color-mix(in srgb, var(--sf-blue) 55%, transparent); }
+  .cta:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+  .cta:focus-visible { outline: 3px solid var(--sf-light); outline-offset: 5px; }
+  :global(.dark) .cta { color: #fff; background-color: rgb(255 255 255 / 0.08); }
+  .shine { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+  .shine::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sf-light) 30%, transparent), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  .plane-box { display: inline-flex; overflow: hidden; padding: 2px; margin: -2px; }
+
+  @media (min-width: 40rem) { .cta { padding-inline: 1.75rem; } }
+
+  .seal-badge { filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--sf-dark) 35%, transparent)); transition: transform 0.35s var(--ease-out); }
+  .seal:hover .seal-badge { transform: scale(1.1); }
+
+  .certs { container-type: inline-size; }
+  .certs-hex::before { inset: 2px; z-index: -3; background: var(--hexagon) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--sf-dark) 35%, transparent)); }
+  .certs-edge { position: absolute; inset: 0; z-index: -2; }
+  .certs-edge .edge { inset: 0; border-radius: 0; mask: none; }
+  .certs-hex {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 420 / 460;
+    color: #fff;
+    text-align: center;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .certs:hover .certs-hex { transform: scale(1.08) rotate(-3deg); }
+  .certs:focus-visible { outline: 3px solid var(--sf-light); outline-offset: 4px; border-radius: 1rem; }
+  .certs-hex::before, .certs-hex::after { content: ''; position: absolute; }
+  .certs-hex::after { inset: 3px; z-index: -1; background: var(--sf-night); }
+  .certs-count { font-size: 42cqw; font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .certs-label { max-width: 84cqw; margin-top: 2cqw; font-size: max(0.625rem, 10cqw); font-weight: 600; line-height: 1.15; color: var(--sf-sky); text-wrap: balance; }
+
+  .mascot img { transform-origin: 50% 100%; filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--sf-dark) 30%, transparent)); }
 
   /*
-   * Entrada, ~1,6 s: se levanta la foto, saltan las mascotas una a una y
-   * aparecen los datos. Después solo queda un movimiento leve.
+   * Entrada, ~1,3 s: se abre el hexágono y sube el retrato, las mascotas saltan
+   * delante y se trazan las líneas. Luego, un movimiento leve.
    */
-  .mascot img { transform-origin: 50% 100%; }
-
   @media (prefers-reduced-motion: no-preference) {
-    .line { animation: line-in 0.7s var(--ease-out) calc(var(--i, 0) * 70ms) backwards; }
-    .portrait { animation: raise 1s var(--ease-out) 0.1s backwards; }
-    .mascot { animation: leap 0.75s calc(0.6s + var(--n) * 0.15s) backwards; }
-    .chip {
+    .swell {
+      will-change: transform, translate;
       animation:
-        chip-in 0.5s var(--ease-out) calc(1s + var(--n) * 0.1s) backwards,
-        drift 7s ease-in-out calc(var(--n) * -1.9s) infinite alternate;
+        flow var(--time) linear var(--from) infinite var(--way),
+        bob calc(var(--time) * 0.3) ease-in-out var(--from) infinite alternate;
     }
+    .line { animation: line-in 0.7s var(--ease-out) calc(var(--i, 0) * 45ms) backwards; }
+    .kicker-rule { transform-origin: left; animation: rule 0.7s var(--ease-out) 0.1s backwards; }
+    .hex-shadow { animation: open 0.7s var(--ease-out) backwards; }
+    .portrait { animation: rise 0.8s var(--ease-out) 0.05s backwards; }
+    .socials { animation: line-in 0.5s var(--ease-out) 0.5s backwards; }
+    .seal { animation: pop 0.5s var(--ease-out) 0.5s backwards; }
+    .certs { animation: pop 0.5s var(--ease-out) 0.6s backwards; }
+    .stat { animation: line-in 0.6s var(--ease-out) calc(0.25s + var(--n) * 0.08s) backwards; }
+    .mascot { animation: leap 0.7s calc(0.35s + var(--n) * 0.1s) backwards; }
+    .squiggle:not([data-state]) path { stroke-dasharray: 1; animation: draw 1s ease-in-out 0.4s backwards; }
+    .scribble:not([data-state]) path { stroke-dasharray: 1; animation: draw 0.7s ease-in-out 0.7s backwards; }
 
     /* Al volver a la portada: otra vez, pero sin esperas. */
-    .mascot[data-state='armed'], .chip[data-state='armed'] { animation: none; opacity: 0; }
+    .mascot[data-state='armed'], .stat[data-state='armed'], .certs[data-state='armed'] { animation: none; opacity: 0; }
     .mascot[data-state='in'] { animation-delay: calc(var(--order) * 0.12s); }
-    .chip[data-state='in'] { animation-delay: calc(var(--order) * 0.09s), calc(var(--n) * -1.9s); }
+    .certs[data-state='in'] { animation-delay: 0.1s; }
+    .stat[data-state='in'] { animation-delay: calc(var(--order) * 0.09s); }
+
+    .shine::before { animation: glint 4.5s ease-in-out 2.5s infinite; }
+    .cta:hover .plane, .cta:focus-visible .plane { animation: fly 1.1s var(--ease-out) infinite; }
 
     .bear img { animation: breathe 4.2s ease-in-out 2.5s infinite; }
     .astro img { animation: skip 8s 4s infinite; }
     .fox img { animation: sway 5s ease-in-out 2.5s infinite; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .chip, .mascot { animation: appear 0.4s ease-out backwards; }
+  @keyframes glint { 35%, 100% { transform: translateX(280%) skewX(-18deg); } }
+  @keyframes fly {
+    0% { transform: none; }
+    40% { transform: translate(120%, -120%); }
+    40.01% { transform: translate(-120%, 120%); }
+    85%, 100% { transform: none; }
   }
-
+  @keyframes flow { to { transform: translateX(-50%); } }
+  @keyframes bob { from { translate: 0 -6px; } to { translate: 0 10px; } }
   @keyframes line-in { from { opacity: 0; transform: translateY(18px); } }
-  @keyframes raise {
-    from { clip-path: inset(100% 0 0 0 round 2rem); }
-    to { clip-path: inset(-60px -60px -90px -60px round 2rem); }
-  }
+  @keyframes rule { from { transform: scaleX(0); } }
+  @keyframes open { from { opacity: 0; transform: scale(0.7) rotate(-18deg); } }
+  @keyframes rise { from { transform: translateY(35%); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.5); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes leap {
     0% { opacity: 0; transform: translateY(45%) scale(0.9); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
     25% { opacity: 1; }
-    55% { transform: translateY(-16%) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+    55% { transform: translateY(-20%) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
     80% { transform: translateY(1%) scale(1.04, 0.95); animation-timing-function: ease-out; }
     100% { transform: none; }
   }
-  @keyframes chip-in { from { opacity: 0; scale: 0.8; } }
-  @keyframes drift { from { translate: 0 -3px; } to { translate: 0 4px; } }
   @keyframes breathe { 50% { transform: scale(1.012, 0.985); } }
   @keyframes sway { 50% { transform: rotate(-1.4deg); } }
   @keyframes skip {
@@ -189,5 +304,4 @@ const { t, cv, href } = useI18n(Astro.currentLocale);
     4% { transform: translateY(-10%); }
     6% { transform: scale(1.03, 0.97); }
   }
-  @keyframes appear { from { opacity: 0; } }
 </style>

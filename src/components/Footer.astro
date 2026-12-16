@@ -1,13 +1,13 @@
 ---
 import SocialIcons from '../components/SocialIcons.astro';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/logo-light.png';
 import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
 const { t, href } = useI18n(Astro.currentLocale);
 ---
 <div id="app-footer">
-  <footer class="bg-gray-900 text-white py-14 border-t border-gray-800">
+  <footer class="bg-sf-dark text-white py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 items-start">
@@ -17,35 +17,35 @@ const { t, href } = useI18n(Astro.currentLocale);
             <img src={logoImg.src} alt="" width="40" height="40" class="w-10 h-10 object-contain" />
             <span class="font-bold text-xl tracking-tight">David Román</span>
           </div>
-          <p class="text-sm text-gray-400 text-center md:text-left max-w-sm leading-relaxed">
+          <p class="text-sm text-white/75 text-center md:text-left max-w-sm leading-relaxed">
             {t.footer.about}
           </p>
-          <a href={`mailto:${site.person.email}`} class="text-sm text-gray-300 hover:text-sf-blue transition-colors">
+          <a href={`mailto:${site.person.email}`} class="text-sm text-white/85 hover:text-sf-sky transition-colors">
             {site.person.email}
           </a>
         </div>
 
         <div class="text-center md:text-left space-y-6">
           <div>
-            <h2 class="text-sm font-bold mb-4 text-sf-blue uppercase tracking-wider">{t.footer.elsewhere}</h2>
+            <h2 class="text-sm font-bold mb-4 text-sf-sky uppercase tracking-wider">{t.footer.elsewhere}</h2>
             <ul class="space-y-2">
-              <li><a href={href('/blog')} class="text-sm text-gray-300 hover:text-sf-blue transition-colors">{t.footer.blog}</a></li>
-              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">LinkedIn</a></li>
-              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">GitHub</a></li>
-              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">{t.footer.trailblazer}</a></li>
+              <li><a href={href('/blog')} class="text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.blog}</a></li>
+              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">LinkedIn</a></li>
+              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">GitHub</a></li>
+              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.trailblazer}</a></li>
             </ul>
           </div>
-          <div class="flex justify-center md:justify-start">
-            <SocialIcons />
+          <div class="hidden md:flex md:justify-start">
+            <SocialIcons onDark />
           </div>
         </div>
       </div>
 
-      <div class="mt-12 pt-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
-        <p class="text-sm text-gray-500">
+      <div class="mt-12 pt-6 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
+        <p class="text-sm text-white/65">
           &copy; {new Date().getFullYear()} {site.person.legalName}.
         </p>
-        <p class="text-sm text-gray-500">
+        <p class="text-sm text-white/65">
           {t.footer.community}
         </p>
       </div>

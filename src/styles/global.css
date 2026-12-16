@@ -4,22 +4,30 @@
 /* Definición del modo oscuro para Tailwind v4 o v3.4+ */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 1. Variables de Marca Salesforce
- *
- * Los canales RGB estaban desincronizados de los hex: --sf-blue era #0d9dda
- * pero --sf-blue-rgb era 1,118,211 (#0176d3), así que los colores sólidos y
- * los colores con opacidad eran azules distintos. Ahora derivan del mismo hex.
+/*
+ * Colores. Cinco azules y nada más: cualquier otro tono sale de estos, con
+ * opacidad (bg-sf-sky/30) o con color-mix. Los textos secundarios usan
+ * gray-600 y gray-500; el resto de grises es solo del modo oscuro.
  */
 :root {
-  --sf-blue: #0176d3;   /* Azul oficial Salesforce */
-  --sf-light: #1b96ff;  /* Azul brillante (modo oscuro / hovers) */
-  --sf-dark: #032d60;   /* Azul profundo (botones / footer) */
-  --sf-blue-rgb: 1, 118, 211;  /* #0176d3 */
-  --sf-light-rgb: 27, 150, 255; /* #1b96ff */
-  --sf-dark-rgb: 3, 45, 96;     /* #032d60 */
+  --sf-dark: #032d60;   /* Noche: títulos, botón del CV, pie */
+  --sf-blue: #0176d3;   /* Azul Salesforce: enlaces, acciones, trazo fino */
+  --sf-light: #1b96ff;  /* Brillo: degradados y modo oscuro */
+  --sf-sky: #8ec5f5;    /* Cielo: trazo grueso, bordes, texto sobre noche */
+  --sf-mist: #eef5fd;   /* Bruma: fondos */
+
+  --sf-night: linear-gradient(120deg, var(--sf-dark) 45%, color-mix(in srgb, var(--sf-dark) 55%, var(--sf-blue)));
 }
 
-/* 2. Estilos Globales */
+/* Crea las clases: bg-sf-blue, text-sf-dark, border-sf-sky/30... */
+@theme inline {
+  --color-sf-dark: var(--sf-dark);
+  --color-sf-blue: var(--sf-blue);
+  --color-sf-light: var(--sf-light);
+  --color-sf-sky: var(--sf-sky);
+  --color-sf-mist: var(--sf-mist);
+}
+
 body {
   font-family: 'Inter', sans-serif;
 }
@@ -40,96 +48,8 @@ body {
   }
 }
 
-/* 3. Utilidades Personalizadas de Salesforce */
 @layer utilities {
-  /* Colores de Texto */
-  .text-sf-blue { color: var(--sf-blue); }
-  .text-sf-light { color: var(--sf-light); }
-  .text-sf-dark { color: var(--sf-dark); }
-  
-  .hover\:text-sf-blue:hover { color: var(--sf-blue); }
-  .hover\:text-sf-light:hover { color: var(--sf-light); }
-
   .marquee-mask {
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   }
-  .hover\:shadow-sf-blue\/10:hover {
-    box-shadow: 0 20px 25px -5px rgba(1, 118, 211, 0.1), 0 10px 10px -5px rgba(1, 118, 211, 0.04);
-  }
-  /* Sombra con el color de Salesforce (Glow effect) */
-  .shadow-sf {
-    box-shadow: 0 4px 15px -1px rgba(1, 118, 211, 0.1), 0 2px 10px -2px rgba(1, 118, 211, 0.06);
-  }
-
-  /* Borde con gradiente sutil */
-  .border-gradient-sf {
-    border-bottom: 2px solid;
-    border-image: linear-gradient(to right, var(--sf-blue), var(--sf-light)) 1;
-  }
-
-  .dark nav {
-  border-bottom-color: var(--sf-light);
-}
-  /* Colores de Fondo */
-  .bg-sf-blue { background-color: var(--sf-blue); }
-  .bg-sf-light { background-color: var(--sf-light); }
-  .bg-sf-dark { background-color: var(--sf-dark); }
-  .hover\:bg-sf-dark:hover { background-color: var(--sf-dark); }
-
-  /* Colores de Borde */
-  .border-sf-blue { border-color: var(--sf-blue); }
-  .border-sf-light { border-color: var(--sf-light); }
-  .border-sf-dark { border-color: var(--sf-dark); }
-  .border-sf-dark\/20 { border-color: rgba(var(--sf-dark-rgb), 0.2); }
-  .hover\:border-sf-blue:hover { border-color: var(--sf-blue); }
-
-  /* Utilidades de Opacidad (Usando RGB para que funcione el canal alfa) */
-  .border-sf-blue\/20 { border-color: rgba(var(--sf-blue-rgb), 0.2); }
-  .border-sf-blue\/30 { border-color: rgba(var(--sf-blue-rgb), 0.3); }
-  .bg-sf-blue\/10 { background-color: rgba(var(--sf-blue-rgb), 0.1); }
-  .bg-sf-blue\/20 { background-color: rgba(var(--sf-blue-rgb), 0.2); }
-
-  /* Interactividad (Focus y Groups) */
-  .focus\:ring-sf-blue:focus {
-    --tw-ring-color: var(--sf-blue);
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 3px var(--sf-blue);
-  }
-
-  .focus-ring-sf {
-    @apply transition-all duration-300;
-  }
-  
-  .focus-ring-sf:focus {
-    /* El color del borde cambia al azul sólido */
-    border-color: var(--sf-blue) !important;
-    /* El anillo exterior usa el azul con opacidad usando color-mix */
-    --tw-ring-color: color-mix(in srgb, var(--sf-blue), transparent 80%) !important;
-    --tw-ring-offset-width: 0px;
-  }
-  
-  .group:hover .group-hover\:text-sf-blue { color: var(--sf-blue); }
-}
-
-/* 4. Soporte Modo Oscuro (Override Manual) */
-.dark {
-  .dark\:text-sf-light { color: var(--sf-light) !important; }
-  .dark\:border-sf-blue { border-color: var(--sf-blue) !important; }
-  .dark\:border-sf-blue\/30 { border-color: rgba(var(--sf-blue-rgb), 0.3) !important; }
-  .dark\:bg-sf-blue\/10 { background-color: rgba(var(--sf-blue-rgb), 0.1) !important; }
-  .dark\:bg-sf-dark { background-color: var(--sf-dark) !important; }
-  .dark .group:hover .group-hover\:text-sf-light { color: var(--sf-light) !important; }
-  .dark\:hover\:text-sf-light:hover { color: var(--sf-light) !important; }
-  .dark\:text-white { color: #FFFFFF !important; }
-}
-
-/* Clase específica para el fondo con opacidad del azul oscuro */
-  .dark\:bg-sf-dark\/10 { 
-    background-color: rgba(1, 68, 134, 0.1); 
-  }
-
-/* Forzar el color en modo oscuro */
-.dark .dark\:text-sf-dark { 
-  color: var(--sf-dark) !important; 
 }

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { useI18n } from '../i18n';
 import thumbImg2 from '../assets/thumbnail2.png';
 import thumbImg1 from '../assets/thumbnail1.png';
@@ -12,25 +13,25 @@ const projects = [
         description: t.projects.sheets,
         tech: ["Python", "PDF", t.projects.interfaces],
         link: "https://github.com/d4bit/SheetsRename",
-        image: thumbImg1.src
+        image: thumbImg1
     },
     {
         title: "FreeCram Question Scrapper",
         description: t.projects.freecram,
         tech: ["Node.js", "Scrapping", "csv"],
         link: "https://github.com/d4bit/FreecramQuestionScraper",
-        image: thumbImg2.src
+        image: thumbImg2
     },
     {
         title: "Astro Portfolio Website",
         description: t.projects.portfolio,
         tech: ["Astro", "TailwindCSS", "JavaScript"],
         link: "https://github.com/d4bit/d4bit.github.io",
-        image: thumbImg3.src
+        image: thumbImg3
     }
 ];
 ---
-<section id="projects" class="py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-500">
+<section id="projects" class="py-24 bg-sf-mist dark:bg-gray-800 transition-colors duration-500">
     <div class="max-w-7xl mx-auto px-4">
         
         <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
@@ -56,14 +57,16 @@ const projects = [
 
         <div class="grid md:grid-cols-3 gap-8">
             {projects.map((project) => (
-                <div data-reveal="card" class="group relative bg-white dark:bg-gray-700 border border-gray-100 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col 
+                <div data-reveal="card" class="group relative bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col 
                             hover:-translate-y-1 hover:border-sf-blue dark:hover:border-sf-blue 
                             cursor-pointer">
                     
                     <div class="card-media relative h-48 overflow-hidden">
-                        <img 
-                            src={project.image} 
-                            alt={project.title} 
+                        <Image
+                            src={project.image}
+                            alt={project.title}
+                            widths={[420, 840]}
+                            sizes="(min-width: 768px) 420px, 100vw" 
                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                     </div>
@@ -81,7 +84,7 @@ const projects = [
                         <div> 
                             <div class="flex flex-wrap gap-2 mb-6">
                                 {project.tech.map((t) => (
-                                    <span class="relative z-30 text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 rounded-md group-hover:bg-sf-blue/10 group-hover:text-sf-blue transition-colors">
+                                    <span class="relative z-30 text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-sf-mist dark:bg-gray-800 text-gray-500 dark:text-gray-300 rounded-md group-hover:bg-sf-blue/10 group-hover:text-sf-blue transition-colors">
                                         {t}
                                     </span>
                                 ))}
