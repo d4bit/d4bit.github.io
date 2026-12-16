@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Banner del perfil de LinkedIn (1584x396), con los colores y las piezas de la web.
+  Para rehacerlo: abrir este archivo a ese tamaño y capturarlo al doble de
+  resolución. Con ?lang=es sale en español. Abajo a la izquierda solo hay olas:
+  ahí tapa la foto de perfil, en ordenador y en móvil.
+-->
+<html lang="en">
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --dark: #032d60; --blue: #0176d3; --light: #1b96ff; --sky: #8ec5f5; --mist: #eef5fd; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1584px; height: 396px; overflow: hidden; position: relative; font-family: Inter, sans-serif; color: #fff; background: radial-gradient(900px 520px at 1120px 190px, var(--light), transparent), var(--blue); }
+  body > * { position: absolute; }
+  h1 { left: 470px; top: 34px; font-size: 88px; line-height: .96; font-weight: 800; letter-spacing: -.045em; }
+  p { left: 475px; top: 221px; font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .url { left: 475px; top: 262px; font-size: 27px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .url svg { position: absolute; left: -4px; top: 30px; width: calc(100% + 10px); height: 16px; }
+  .m { filter: drop-shadow(0 6px 8px rgb(3 45 96 / .35)); }
+  .sea { left: 0; bottom: 0; width: 1584px; height: 170px; }
+  .star { left: 1402px; top: 214px; width: 116px; filter: drop-shadow(0 8px 9px rgb(3 45 96 / .4)); }
+  .hex { left: 1380px; top: 18px; width: 160px; height: 175px; filter: drop-shadow(0 10px 11px rgb(3 45 96 / .35)); }
+  .hex div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--dark); }
+  .hex b { font-size: 70px; line-height: .95; font-weight: 800; letter-spacing: -.04em; }
+  .hex small { margin-top: 4px; font-size: 15.5px; font-weight: 700; color: var(--blue); }
+</style>
+
+<svg style="left: 0; top: 16px" width="412" height="76" viewBox="0 0 412 76" fill="none" stroke="#8ec5f5" stroke-width="2" stroke-linecap="round">
+  <path d="M-10 50C40 4 96 6 108 40C116 68 76 70 84 38C94 0 186 4 198 40C206 68 166 70 174 38C184 0 276 4 288 40C296 68 256 70 264 38C274 6 340 10 408 46" />
+  <path d="M-10 56C40 10 96 12 108 46C116 74 76 76 84 44C94 6 186 10 198 46C206 74 166 76 174 44C184 6 276 10 288 46C296 74 256 76 264 44C274 12 340 16 408 52" />
+</svg>
+
+<!-- Ola de detrás, mascotas y olas de delante: así parece que están en el agua -->
+<svg class="sea" viewBox="0 0 1584 170" fill="#8ec5f5"><path opacity=".45" d="M0 60C250 -10 470 60 760 80S1330 -10 1584 40V170H0Z" /></svg>
+
+<svg style="left: 1140px; top: 22px" width="150" height="112" viewBox="0 0 160 120" fill="none" stroke="#8ec5f5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 96C34 78 62 52 74 46C80 60 52 84 62 92C84 78 104 40 116 30C122 48 92 88 100 98C122 78 140 34 154 8" /></svg>
+<img class="m" style="left: 944px; top: 82px; height: 280px" src="../../src/assets/mascots/bear.webp" alt="" />
+<img class="m" style="left: 1084px; top: 208px; height: 150px" src="../../src/assets/mascots/astro.webp" alt="" />
+<img class="m" style="left: 1166px; top: 156px; height: 200px" src="../../src/assets/mascots/fox-and-friend.webp" alt="" />
+
+<h1>Salesforce<br />Architect</h1>
+<p>Apex, LWC, integrations and Agentforce</p>
+<span class="url"><svg viewBox="0 0 260 26" preserveAspectRatio="none" fill="none" stroke="#8ec5f5" stroke-width="7" stroke-linecap="round"><path d="M6 13C70 4 170 3 252 8" /></svg>d4bit.github.io</span>
+
+<div class="hex">
+  <svg width="160" height="175" viewBox="0 0 420 460"><g stroke-linejoin="round"><polygon points="210,24 396,128 396,332 210,436 24,332 24,128" fill="#8ec5f5" stroke="#8ec5f5" stroke-width="48" /><polygon points="210,38 383,135 383,325 210,422 37,325 37,135" fill="#eef5fd" stroke="#eef5fd" stroke-width="48" /></g></svg>
+  <div><b>13</b><small>Salesforce certs</small></div>
+</div>
+<svg style="left: 1530px; top: 12px" width="46" height="46" viewBox="0 0 60 60" fill="none" stroke="#8ec5f5" stroke-width="7" stroke-linecap="round"><path d="M10 18 12 4M28 26 44 10M38 44 55 42" /></svg>
+<img class="star" src="../../src/assets/all-star-ranger.png" alt="" />
+
+<svg class="sea" viewBox="0 0 1584 170">
+  <path fill="#8ec5f5" opacity=".75" d="M0 120C240 150 480 150 800 125S1320 100 1584 130V170H0Z" />
+  <path fill="#8ec5f5" d="M0 158C280 125 560 130 860 150S1360 165 1584 145V170H0Z" />
+</svg>
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'es') {
+    document.documentElement.lang = 'es';
+    document.querySelector('p').textContent = 'Apex, LWC, integraciones y Agentforce';
+    document.querySelector('.url').lastChild.textContent = 'd4bit.github.io/es';
+    document.querySelector('.hex small').textContent = 'Certificaciones';
+  }
+</script>
+</html>
