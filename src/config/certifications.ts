@@ -13,19 +13,19 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
-  { title: 'Application Architect', url: 'https://trailhead.salesforce.com/en/credentials/applicationarchitect', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Application-Architect.png', tier: 'architect' },
-  { title: 'Sharing and Visibility Architect', url: 'https://trailhead.salesforce.com/en/credentials/sharingandvisibilityarchitect', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Sharing-and-Visibility-Designer.png', tier: 'architect' },
-  { title: 'Data Architect', url: 'https://trailhead.salesforce.com/en/credentials/dataarchitect', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Data-Architecture-and-Management-Designer.png', tier: 'architect' },
-  { title: 'Platform Developer II', url: 'https://trailhead.salesforce.com/en/credentials/platformdeveloperii', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-Developer-II.png', tier: 'developer' },
-  { title: 'Agentforce Specialist', url: 'https://trailhead.salesforce.com/en/credentials/agentforcespecialist', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/2025-02_Badge_SF-Certified_Agentforce-Specialist_High-Res.png', tier: 'consultant' },
-  { title: 'Service Cloud Consultant', url: 'https://trailhead.salesforce.com/en/credentials/servicecloudconsultant', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Service-Cloud-Consultant.png', tier: 'consultant' },
-  { title: 'JavaScript Developer I', url: 'https://trailhead.salesforce.com/en/credentials/javascriptdeveloperi', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/JavaScript-Developer-I.png', tier: 'developer' },
-  { title: 'Platform Developer I', url: 'https://trailhead.salesforce.com/en/credentials/platformdeveloperi', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-Developer-I.png', tier: 'developer' },
-  { title: 'Platform App Builder', url: 'https://trailhead.salesforce.com/en/credentials/platformappbuilder', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Platform-App-Builder.png', tier: 'foundation' },
-  { title: 'AI Associate', url: 'https://trailhead.salesforce.com/en/credentials/aiassociate', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/ai-associate.png?v=2', tier: 'foundation' },
-  { title: 'Salesforce Administrator', url: 'https://trailhead.salesforce.com/en/credentials/administrator', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Administrator.png', tier: 'foundation' },
-  { title: 'Salesforce Associate', url: 'https://trailhead.salesforce.com/en/credentials/associate', logo: 'https://developer.salesforce.com/resources2/certification-site/images/Certifications-logo/Associate.png', tier: 'foundation' },
-  { title: 'Process Automation Accredited Professional', url: 'https://trailhead.salesforce.com/en/credentials/processautomationaccreditedprofessional', logo: 'https://developer.salesforce.com/resources2/certification-site/images/2021-04_PLC-AP-Badge_Process_Automation_High-Res.png', tier: 'foundation' },
+  { title: 'Application Architect', url: 'https://trailhead.salesforce.com/en/credentials/applicationarchitect', logo: '/logos/certifications/application-architect.webp', tier: 'architect' },
+  { title: 'Sharing and Visibility Architect', url: 'https://trailhead.salesforce.com/en/credentials/sharingandvisibilityarchitect', logo: '/logos/certifications/sharing-and-visibility-architect.webp', tier: 'architect' },
+  { title: 'Data Architect', url: 'https://trailhead.salesforce.com/en/credentials/dataarchitect', logo: '/logos/certifications/data-architect.webp', tier: 'architect' },
+  { title: 'Platform Developer II', url: 'https://trailhead.salesforce.com/en/credentials/platformdeveloperii', logo: '/logos/certifications/platform-developer-ii.webp', tier: 'developer' },
+  { title: 'Agentforce Specialist', url: 'https://trailhead.salesforce.com/en/credentials/agentforcespecialist', logo: '/logos/certifications/agentforce-specialist.webp', tier: 'consultant' },
+  { title: 'Service Cloud Consultant', url: 'https://trailhead.salesforce.com/en/credentials/servicecloudconsultant', logo: '/logos/certifications/service-cloud-consultant.webp', tier: 'consultant' },
+  { title: 'JavaScript Developer I', url: 'https://trailhead.salesforce.com/en/credentials/javascriptdeveloperi', logo: '/logos/certifications/javascript-developer-i.webp', tier: 'developer' },
+  { title: 'Platform Developer I', url: 'https://trailhead.salesforce.com/en/credentials/platformdeveloperi', logo: '/logos/certifications/platform-developer-i.webp', tier: 'developer' },
+  { title: 'Platform App Builder', url: 'https://trailhead.salesforce.com/en/credentials/platformappbuilder', logo: '/logos/certifications/platform-app-builder.webp', tier: 'foundation' },
+  { title: 'AI Associate', url: 'https://trailhead.salesforce.com/en/credentials/aiassociate', logo: '/logos/certifications/ai-associate.webp', tier: 'foundation' },
+  { title: 'Salesforce Administrator', url: 'https://trailhead.salesforce.com/en/credentials/administrator', logo: '/logos/certifications/salesforce-administrator.webp', tier: 'foundation' },
+  { title: 'Salesforce Associate', url: 'https://trailhead.salesforce.com/en/credentials/associate', logo: '/logos/certifications/salesforce-associate.webp', tier: 'foundation' },
+  { title: 'Process Automation Accredited Professional', url: 'https://trailhead.salesforce.com/en/credentials/processautomationaccreditedprofessional', logo: '/logos/certifications/process-automation-accredited-professional.webp', tier: 'foundation' },
 ];
 
 export const architectCertifications = certifications.filter((c) => c.tier === 'architect');
