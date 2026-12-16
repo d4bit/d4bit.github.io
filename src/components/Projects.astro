@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import { useI18n } from '../i18n';
-import thumbImg2 from '../assets/thumbnail2.png';
-import thumbImg1 from '../assets/thumbnail1.png';
-import thumbImg3 from '../assets/thumbnail3.png';
+import sheetsImg from '../assets/projects/sheets-rename.png';
+import freecramImg from '../assets/projects/freecram-scraper.png';
+import portfolioImg from '../assets/projects/portfolio.png';
 
 const { t } = useI18n(Astro.currentLocale);
 
@@ -13,21 +13,21 @@ const projects = [
         description: t.projects.sheets,
         tech: ["Python", "PDF", t.projects.interfaces],
         link: "https://github.com/d4bit/SheetsRename",
-        image: thumbImg1
+        image: sheetsImg
     },
     {
-        title: "FreeCram Question Scrapper",
+        title: "FreeCram Question Scraper",
         description: t.projects.freecram,
-        tech: ["Node.js", "Scrapping", "csv"],
+        tech: ["Node.js", "Scraping", "csv"],
         link: "https://github.com/d4bit/FreecramQuestionScraper",
-        image: thumbImg2
+        image: freecramImg
     },
     {
         title: "Astro Portfolio Website",
         description: t.projects.portfolio,
         tech: ["Astro", "TailwindCSS", "JavaScript"],
         link: "https://github.com/d4bit/d4bit.github.io",
-        image: thumbImg3
+        image: portfolioImg
     }
 ];
 ---
@@ -39,12 +39,6 @@ const projects = [
                 <h2 class="text-4xl font-bold text-sf-dark dark:text-white mb-4">
                     {t.projects.title[0]} <span class="text-sf-blue">{t.projects.title[1]}</span>
                 </h2>
-                <!--
-                  Renamed deliberately. Calling a spreadsheet-renaming script an
-                  "architectural solution" costs credibility rather than adding it.
-                  The architecture evidence belongs in the case studies; this
-                  section is just tooling built in the open, and reads better as that.
-                -->
                 <p class="text-gray-600 dark:text-gray-400 max-w-xl">
                     {t.projects.intro}
                 </p>
@@ -61,10 +55,10 @@ const projects = [
                             hover:-translate-y-1 hover:border-sf-blue dark:hover:border-sf-blue 
                             cursor-pointer">
                     
-                    <div class="card-media relative h-48 overflow-hidden">
+                    <div class="card-media relative aspect-[2/1] overflow-hidden">
                         <Image
                             src={project.image}
-                            alt={project.title}
+                            alt=""
                             widths={[420, 840]}
                             sizes="(min-width: 768px) 420px, 100vw" 
                             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -84,7 +78,7 @@ const projects = [
                         <div> 
                             <div class="flex flex-wrap gap-2 mb-6">
                                 {project.tech.map((t) => (
-                                    <span class="relative z-30 text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-sf-mist dark:bg-gray-800 text-gray-500 dark:text-gray-300 rounded-md group-hover:bg-sf-blue/10 group-hover:text-sf-blue transition-colors">
+                                    <span class="relative z-30 text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-sf-mist dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md group-hover:bg-sf-blue/10 group-hover:text-sf-blue transition-colors">
                                         {t}
                                     </span>
                                 ))}

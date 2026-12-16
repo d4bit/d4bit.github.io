@@ -1,5 +1,5 @@
 ---
-// src/components/ThemeToggle.astro
+
 ---
 <button id="theme-toggle" aria-label="Cambiar tema de color" 
     class="p-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-sf-sky/20 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-yellow-400 transition-all duration-300 active:scale-90 flex items-center justify-center w-11 h-11 overflow-hidden"
@@ -20,13 +20,10 @@
 </button>
 
 <style>
-    /* Forzamos que el botón tenga un tamaño fijo para evitar saltos de layout */
     #theme-toggle {
         aspect-ratio: 1 / 1;
     }
 
-    /* Respetamos tu clase .hidden que el JS quita/pone, 
-       pero aseguramos que cuando NO tenga .hidden, use flex para centrar */
     .dark-icon:not(.hidden) {
         display: flex;
     }

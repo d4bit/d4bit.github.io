@@ -1,18 +1,11 @@
-/**
- * Movimiento de la página. Los estilos están en src/styles/motion.css.
- *
- * Todo el contenido es visible por defecto: solo se esconde lo que este script
- * prepara, y solo mientras está fuera de la pantalla. Si no carga, no falta nada.
- */
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Cifra que cuenta desde cero hasta su valor. */
 function count(el: HTMLElement, delay: number) {
   const final = (el.dataset.count ||= el.textContent!.trim());
   const total = parseInt(final.replace(/\D/g, ''), 10);
   const prefix = final.startsWith('+') ? '+' : '';
   const start = performance.now() + delay;
-  el.dataset.run = String(start); // una cuenta nueva sustituye a la anterior
+  el.dataset.run = String(start);
   const tick = (now: number) => {
     if (el.dataset.run !== String(start)) return;
     const t = Math.min(Math.max((now - start) / 900, 0), 1);
@@ -22,11 +15,6 @@ function count(el: HTMLElement, delay: number) {
   requestAnimationFrame(tick);
 }
 
-/*
- * 1. Bloques: se animan cada vez que entran en pantalla, bajando o subiendo.
- *    Se preparan al salir del todo y entran al asomar un 6 %; ese margen evita
- *    que parpadeen si te quedas justo en el borde.
- */
 if (!calm) {
   let goingUp = false;
   let lastY = window.scrollY;
@@ -48,9 +36,8 @@ if (!calm) {
   const enter = new IntersectionObserver(
     (entries) => {
       const arriving = entries.filter((e) => e.isIntersecting && (e.target as HTMLElement).dataset.state === 'armed');
-      if (goingUp) arriving.reverse(); // al subir, primero el de más abajo
+      if (goingUp) arriving.reverse();
 
-      // El turno se cuenta por tipo: los trabajos no esperan a las etiquetas.
       const turns: Record<string, number> = {};
       for (const entry of arriving) {
         const el = entry.target as HTMLElement;
@@ -74,13 +61,11 @@ if (!calm) {
   });
 }
 
-/* 2. Bucles: parados cuando no se ven. */
 const loops = new IntersectionObserver((entries) => {
   for (const entry of entries) (entry.target as HTMLElement).toggleAttribute('data-paused', !entry.isIntersecting);
 });
 document.querySelectorAll('[data-loop]').forEach((el) => loops.observe(el));
 
-/* 3. Cintas: al pasar el ratón frenan poco a poco, en vez de pararse en seco. */
 document.querySelectorAll<HTMLElement>('[data-belt]').forEach((belt) => {
   let frame = 0;
   const glideTo = (target: number) => {
@@ -101,17 +86,15 @@ document.querySelectorAll<HTMLElement>('[data-belt]').forEach((belt) => {
   belt.addEventListener('focusout', () => glideTo(1));
 });
 
-/* 4. Cifras de la portada al cargar: cuentan mientras aparecen. */
 if (!calm) {
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
     const entrance = el.closest('[data-reveal]')?.getAnimations()[0];
     const delay = Number(entrance?.effect?.getTiming().delay ?? 0);
     const elapsed = Number(entrance?.currentTime ?? Infinity);
-    if (elapsed < delay) count(el, delay - elapsed); // si ya se ve, no se toca
+    if (elapsed < delay) count(el, delay - elapsed);
   });
 }
 
-/* 5. Mascotas: saltan al pasar el ratón o al tocarlas. */
 if (!calm) {
   document.querySelectorAll<HTMLElement>('.mascot').forEach((mascot) => {
     const img = mascot.querySelector('img')!;
@@ -134,17 +117,14 @@ if (!calm) {
   });
 }
 
-/* 6. Barra de avance: sigue al desplazamiento y llega al borde al final. */
 const progress = document.getElementById('scroll-progress');
 if (progress) {
   let distance = 0;
   const update = () => {
-    // Al final se redondea a 1: con zoom, scrollY puede quedarse medio píxel corto.
     const done = distance > 0 ? window.scrollY / distance : 0;
     progress.style.scale = `${done > 0.998 ? 1 : Math.max(done, 0)} 1`;
   };
   window.addEventListener('scroll', update, { passive: true });
-  // La altura cambia al desplegar las certificaciones o al cargar imágenes.
   const measure = () => {
     distance = document.documentElement.scrollHeight - window.innerHeight;
     update();

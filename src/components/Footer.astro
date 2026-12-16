@@ -1,38 +1,61 @@
 ---
 import SocialIcons from '../components/SocialIcons.astro';
+import { Image } from 'astro:assets';
 import logoImg from '../assets/logo-light.png';
 import { site } from '../config/site';
+import { certifications } from '../config/certifications';
 import { useI18n } from '../i18n';
 
 const { t, href } = useI18n(Astro.currentLocale);
+
+const [place, languages, certs] = t.footer.facts;
+const facts = [
+  { text: place, icon: 'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z' },
+  { text: languages, icon: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 9.5h8M8 13h5' },
+  { text: `${certifications.length} ${certs}`, icon: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM8.5 14 7 21.5l5-2.5 5 2.5L15.5 14', url: href('/') + '#certifications' },
+  { text: site.person.email, icon: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3.5 6.5 12 13l8.5-6.5', url: `mailto:${site.person.email}` },
+];
 ---
 <div id="app-footer">
-  <footer class="bg-sf-dark text-white py-14">
+  <footer class="bg-sf-dark text-white pt-14 pb-28 lg:pb-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 items-start">
 
-        <div class="md:col-span-2 flex flex-col items-center md:items-start space-y-4">
+        <div class="md:col-span-2 flex flex-col items-center md:items-start">
           <div class="flex items-center gap-3">
-            <img src={logoImg.src} alt="" width="40" height="40" class="w-10 h-10 object-contain" />
-            <span class="font-bold text-xl tracking-tight">David Román</span>
+            <Image src={logoImg} alt="" width={48} height={48} densities={[1, 2, 3]} class="w-12 h-12 object-contain" />
+            <div>
+              <p class="font-bold text-2xl tracking-tight leading-none">{site.person.name}</p>
+              <p class="mt-1.5 text-sm font-semibold text-sf-sky leading-none">{site.person.role}</p>
+            </div>
           </div>
-          <p class="text-sm text-white/75 text-center md:text-left max-w-sm leading-relaxed">
+          <p class="mt-6 text-lg text-white/90 text-center md:text-left max-w-md leading-relaxed text-balance">
             {t.footer.about}
           </p>
-          <a href={`mailto:${site.person.email}`} class="text-sm text-white/85 hover:text-sf-sky transition-colors">
-            {site.person.email}
-          </a>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-1 text-sm text-white/85">
+            {facts.map(({ text, icon, url }) => {
+              const Tag = url ? 'a' : 'span';
+              return (
+                <li>
+                  <Tag href={url} class:list={['inline-flex items-center gap-2.5 py-1', url && 'hover:text-sf-sky transition-colors']}>
+                    <svg class="shrink-0 text-sf-sky" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg>
+                    {text}
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div class="text-center md:text-left space-y-6">
           <div>
             <h2 class="text-sm font-bold mb-4 text-sf-sky uppercase tracking-wider">{t.footer.elsewhere}</h2>
-            <ul class="space-y-2">
-              <li><a href={href('/blog')} class="text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.blog}</a></li>
-              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">LinkedIn</a></li>
-              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">GitHub</a></li>
-              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.trailblazer}</a></li>
+            <ul>
+              <li><a href={href('/blog/')} class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.blog}</a></li>
+              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">LinkedIn</a></li>
+              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">GitHub</a></li>
+              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.trailblazer}</a></li>
             </ul>
           </div>
           <div class="hidden md:flex md:justify-start">
@@ -41,7 +64,7 @@ const { t, href } = useI18n(Astro.currentLocale);
         </div>
       </div>
 
-      <div class="mt-12 pt-6 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
+      <div class="mt-12 pt-6 border-t border-white/15 flex flex-col lg:flex-row items-center md:items-start gap-3 lg:gap-8 text-center md:text-left">
         <p class="text-sm text-white/65">
           &copy; {new Date().getFullYear()} {site.person.legalName}.
         </p>

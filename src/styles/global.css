@@ -1,25 +1,18 @@
 @import "tailwindcss";
 @import "./motion.css";
 
-/* Definición del modo oscuro para Tailwind v4 o v3.4+ */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Colores. Cinco azules y nada más: cualquier otro tono sale de estos, con
- * opacidad (bg-sf-sky/30) o con color-mix. Los textos secundarios usan
- * gray-600 y gray-500; el resto de grises es solo del modo oscuro.
- */
 :root {
-  --sf-dark: #032d60;   /* Noche: títulos, botón del CV, pie */
-  --sf-blue: #0176d3;   /* Azul Salesforce: enlaces, acciones, trazo fino */
-  --sf-light: #1b96ff;  /* Brillo: degradados y modo oscuro */
-  --sf-sky: #8ec5f5;    /* Cielo: trazo grueso, bordes, texto sobre noche */
-  --sf-mist: #eef5fd;   /* Bruma: fondos */
+  --sf-dark: #032d60;
+  --sf-blue: #0170c8;
+  --sf-light: #1b96ff;
+  --sf-sky: #8ec5f5;
+  --sf-mist: #eef5fd;
 
   --sf-night: linear-gradient(120deg, var(--sf-dark) 45%, color-mix(in srgb, var(--sf-dark) 55%, var(--sf-blue)));
 }
 
-/* Crea las clases: bg-sf-blue, text-sf-dark, border-sf-sky/30... */
 @theme inline {
   --color-sf-dark: var(--sf-dark);
   --color-sf-blue: var(--sf-blue);
@@ -29,10 +22,9 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: Inter, 'Inter fallback', sans-serif;
 }
 
-/* El header es sticky: sin esto, cada enlace #ancla aterriza debajo de él. */
 :target,
 [id] {
   scroll-margin-top: 6rem;
@@ -41,7 +33,6 @@ body {
 @layer base {
   input:focus, textarea:focus, select:focus {
     outline: none !important;
-    /* Anulamos la sombra por defecto para que nuestra utilidad ring tome el control */
     --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
     --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
     box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);

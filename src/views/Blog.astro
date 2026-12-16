@@ -1,62 +1,20 @@
 ---
-/**
- * The blog has said "something big is coming" since January. An unfulfilled
- * promise reads as an abandoned project, which is worse than no blog at all.
- *
- * Until posts exist, this page does something useful instead: it states what
- * the writing will cover, and sends people to the channel where you actually
- * publish today. It is noindex so an empty page cannot dilute the site.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Notice from '../components/Notice.astro';
 import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
-const { t } = useI18n(Astro.currentLocale);
+const { t, href } = useI18n(Astro.currentLocale);
 ---
 <BaseLayout
   title={t.blog.title}
   description={t.blog.description}
-  path="/blog"
+  path="/blog/"
   indexable={false}
-  mainClass="bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-100 transition-colors"
+  mainClass="bg-sf-mist dark:bg-gray-800 text-gray-600 dark:text-gray-100 transition-colors"
 >
-  <section class="py-24 px-4">
-    <div class="max-w-3xl mx-auto">
-      <p class="text-sf-blue font-bold tracking-[0.3em] uppercase text-[10px] lg:text-xs mb-4 opacity-80">
-        {site.community.name}
-      </p>
-      <h1 class="text-4xl md:text-5xl font-black text-sf-dark dark:text-white leading-[1.1] tracking-tight mb-6">
-        {t.blog.heading}
-      </h1>
-      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-        {t.blog.intro}
-      </p>
-      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-        {t.blog.status}
-      </p>
-
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href={site.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3.5 bg-sf-blue text-white rounded-xl font-semibold hover:bg-sf-dark transition-colors"
-        >
-          {t.blog.follow}
-        </a>
-      </div>
-
-      <div class="mt-20 pt-12 border-t border-sf-sky/30 dark:border-gray-700">
-        <h2 class="text-2xl font-bold text-sf-dark dark:text-white mb-8">{t.blog.topicsTitle}</h2>
-        <ul class="space-y-8">
-          {t.blog.topics.map((topic) => (
-            <li class="pl-6 border-l-2 border-sf-blue/30">
-              <h3 class="text-lg font-bold text-sf-dark dark:text-white mb-2">{topic.title}</h3>
-              <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{topic.description}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <Notice label={site.community.name} heading={t.blog.heading} intro={t.blog.intro}>
+    <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-solid inline-flex h-14 px-7">{t.blog.follow}</a>
+    <a href={href('/')} class="btn btn-quiet inline-flex h-14 px-7">{t.blog.home}</a>
+  </Notice>
 </BaseLayout>

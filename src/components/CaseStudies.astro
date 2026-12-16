@@ -1,8 +1,4 @@
 ---
-/**
- * Renders only case studies marked published, so the section disappears
- * entirely while the file still holds TODOs. Safe to deploy at any time.
- */
 import { publishedCaseStudies } from '../config/case-studies';
 import { useI18n } from '../i18n';
 
@@ -41,7 +37,7 @@ const { t } = useI18n(Astro.currentLocale);
 
               <div class="flex flex-wrap gap-2 pt-2">
                 {study.stack.map((tech) => (
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-sf-mist dark:bg-gray-700 text-gray-500 dark:text-gray-300 rounded-md">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-sf-mist dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-md">
                     {tech}
                   </span>
                 ))}

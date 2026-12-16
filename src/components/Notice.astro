@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Doodle from './Doodle.astro';
+import astro from '../assets/mascots/astro.webp';
+
+interface Props {
+  label: string;
+  heading: string;
+  intro: string;
+}
+
+const { label, heading, intro } = Astro.props;
+---
+<section class="relative overflow-hidden px-4 pt-16 pb-40 lg:pb-52 text-center">
+  <svg class="absolute inset-x-0 bottom-0 w-full h-36 lg:h-48 text-sf-sky" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+    <path opacity="0.3" d="M0 60C240 -20 480 10 720 75S1200 110 1440 20V200H0Z" />
+    <path opacity="0.4" d="M0 110C240 150 480 155 720 115S1200 60 1440 95V200H0Z" />
+    <path opacity="0.65" d="M0 165C240 120 480 125 720 155S1200 175 1440 130V200H0Z" />
+  </svg>
+
+  <div class="relative max-w-xl mx-auto flex flex-col items-center">
+    <div class="relative">
+      <Image src={astro} alt="" height={220} loading="eager" class="h-44 lg:h-52 w-auto" />
+      <Doodle name="sparks" class="absolute -right-10 -top-4 w-12" />
+    </div>
+    <p class="mt-8 text-sm font-semibold text-sf-blue">{label}</p>
+    <h1 class="mt-2 text-4xl md:text-5xl font-extrabold text-sf-dark dark:text-white leading-[1.1] tracking-tight text-balance">
+      {heading}
+    </h1>
+    <p class="mt-5 text-lg text-gray-600 dark:text-gray-300 leading-relaxed text-balance">{intro}</p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
+      <slot />
+    </div>
+  </div>
+</section>

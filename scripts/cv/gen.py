@@ -1,6 +1,3 @@
-# Genera los PDF del CV a partir de src/assets/cv.yaml (inglés) y src/assets/cv.es.yaml (español).
-# Instalación, con Python 3.12: pip install "rendercv[full]==2.2" "rendercv-fonts==0.4.0" "typst==0.12.*"
-# Uso: python scripts/cv/gen.py src/assets/cv.yaml src/assets/cv.pdf
 import sys, pathlib, tempfile, subprocess, shutil
 import ruamel.yaml
 src, dst = map(pathlib.Path, sys.argv[1:3])

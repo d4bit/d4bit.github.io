@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Notice from '../components/Notice.astro';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n('en');
+---
+<BaseLayout title={t.notFound.title} description={t.notFound.intro} indexable={false} mainClass="bg-sf-mist dark:bg-gray-800 text-gray-600 dark:text-gray-100">
+  <Notice label="404" heading={t.notFound.heading} intro={t.notFound.intro}>
+    <a href="/" class="btn btn-solid inline-flex h-14 px-7">{t.notFound.home}</a>
+    <a href="/es/" lang="es" hreflang="es" class="btn btn-quiet inline-flex h-14 px-7">Ir a la web en español</a>
+  </Notice>
+</BaseLayout>

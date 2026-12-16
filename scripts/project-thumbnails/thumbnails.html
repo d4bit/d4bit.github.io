@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --dark: #032d60; --blue: #0170c8; --light: #1b96ff; --sky: #8ec5f5; --mist: #eef5fd; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 600px; overflow: hidden; position: relative; font: 600 34px/1 Inter, sans-serif; color: var(--dark); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene > * { position: absolute; }
+  .card { background: #fff; border-radius: 26px; box-shadow: 0 26px 50px -14px rgb(3 30 66 / .45); }
+  .waves { left: 0; bottom: 0; width: 1200px; height: 190px; }
+  .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  #s1 { background: linear-gradient(135deg, var(--light), var(--blue)); }
+  .sheet { left: 90px; top: 92px; width: 420px; overflow: hidden; }
+  .sheet div { display: grid; grid-template-columns: 1fr 1fr; height: 86px; align-items: center; border-top: 3px solid #dcebfa; }
+  .sheet div:first-child { height: 66px; border: 0; background: var(--mist); color: var(--blue); font-weight: 800; text-align: center; font-size: 28px; }
+  .sheet span { padding-left: 34px; height: 100%; display: flex; align-items: center; }
+  .sheet div:first-child span { padding: 0; justify-content: center; }
+  .sheet span + span { border-left: 3px solid #dcebfa; }
+  .file { left: 690px; width: 430px; height: 112px; display: flex; align-items: center; gap: 22px; padding: 0 28px; }
+  .file s { display: block; margin-bottom: 11px; font-size: 23px; color: #7f93ab; }
+  .file b { font-weight: 800; font-size: 34px; letter-spacing: -.02em; }
+
+  #s2 { background: linear-gradient(135deg, var(--dark) 40%, #02498f); }
+  .quiz { left: 90px; top: 78px; width: 470px; height: 428px; padding: 38px 36px; }
+  .quiz i { display: block; height: 18px; border-radius: 9px; background: #c4dbf2; }
+  .opt { display: flex; align-items: center; gap: 20px; height: 78px; margin-top: 16px; padding: 0 20px; border-radius: 18px; background: var(--mist); }
+  .opt b { width: 44px; font-weight: 800; color: var(--blue); text-align: center; }
+  .opt i { flex: none; }
+  .opt.ok { background: var(--blue); } .opt.ok b { color: #fff; } .opt.ok i { background: var(--sky); }
+  .out { left: 742px; width: 368px; height: 206px; padding: 28px 32px; }
+  .out h3 { font-size: 36px; font-weight: 800; letter-spacing: -.02em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+  .grid u { height: 40px; border-radius: 8px; background: #dcebfa; display: grid; place-items: center; }
+  .grid u.ok { background: var(--light); }
+
+  #s3 { background: linear-gradient(135deg, #cfe6fb, var(--sky)); }
+  .win { left: 100px; top: 62px; width: 860px; overflow: hidden; border-radius: 22px; }
+  .win header { height: 44px; background: var(--dark); display: flex; align-items: center; gap: 12px; padding-left: 24px; }
+  .win header i { width: 14px; height: 14px; border-radius: 50%; background: var(--sky); }
+  .win img { display: block; width: 100%; }
+  .phone { right: 84px; top: 134px; width: 244px; border: 10px solid var(--dark); border-radius: 40px; overflow: hidden; box-shadow: 0 26px 50px -14px rgb(3 30 66 / .6); }
+  .phone img { display: block; width: 100%; }
+</style>
+
+<div class="scene" id="s1">
+  <svg class="waves" viewBox="0 0 1200 190" fill="#8ec5f5"><path opacity=".35" d="M0 70C200 0 400 20 620 80S1010 120 1200 40V190H0Z" /><path opacity=".45" d="M0 140C220 90 420 100 650 140S1020 160 1200 110V190H0Z" /></svg>
+  <div class="card sheet"><div><span>A</span><span>B</span></div><div><span>Acme</span><span>March</span></div><div><span>Acme</span><span>April</span></div><div><span>Nova</span><span>May</span></div><div><span>Nova</span><span>June</span></div></div>
+  <svg style="left: 532px; top: 226px" width="136" height="110" viewBox="0 0 136 110" class="ink" stroke="#fff" stroke-width="8"><path d="M8 74C26 34 66 22 74 48C80 70 48 76 50 54C54 26 92 24 124 52M98 56L126 54L118 26" /></svg>
+  <div class="card file" style="top: 92px"><svg width="46" height="58" viewBox="0 0 46 58" class="ink" stroke="#0170c8" stroke-width="5"><path d="M28 3H8a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V18ZM28 3v15h15" /></svg><p><s>scan_041.pdf</s><b>Acme-March.pdf</b></p></div>
+  <div class="card file" style="top: 226px"><svg width="46" height="58" viewBox="0 0 46 58" class="ink" stroke="#0170c8" stroke-width="5"><path d="M28 3H8a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V18ZM28 3v15h15" /></svg><p><s>scan_042.pdf</s><b>Acme-April.pdf</b></p></div>
+  <div class="card file" style="top: 360px"><svg width="46" height="58" viewBox="0 0 46 58" class="ink" stroke="#0170c8" stroke-width="5"><path d="M28 3H8a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V18ZM28 3v15h15" /></svg><p><s>scan_043.pdf</s><b>Nova-May.pdf</b></p></div>
+</div>
+
+<div class="scene" id="s2">
+  <svg class="waves" viewBox="0 0 1200 190" fill="#1b96ff"><path opacity=".25" d="M0 60C200 120 420 120 640 70S1020 20 1200 70V190H0Z" /><path opacity=".35" d="M0 130C220 90 420 100 650 140S1020 160 1200 110V190H0Z" /></svg>
+  <div class="card quiz"><i style="width: 92%"></i><i style="width: 64%; margin-top: 16px"></i>
+    <div class="opt" style="margin-top: 34px"><b>A</b><i style="width: 210px"></i></div>
+    <div class="opt ok"><b>B</b><i style="width: 170px"></i><svg style="margin-left: auto" width="42" height="34" viewBox="0 0 42 34" class="ink" stroke="#fff" stroke-width="7"><path d="M5 18 16 29 37 5" /></svg></div>
+    <div class="opt"><b>C</b><i style="width: 240px"></i></div></div>
+  <svg style="left: 586px; top: 236px" width="136" height="110" viewBox="0 0 136 110" class="ink" stroke="#8ec5f5" stroke-width="8"><path d="M8 74C26 34 66 22 74 48C80 70 48 76 50 54C54 26 92 24 124 52M98 56L126 54L118 26" /></svg>
+  <div class="card out" style="top: 78px"><h3>JSON</h3><svg style="margin-top: 22px" width="300" height="92" viewBox="0 0 300 92" class="ink" stroke-width="9"><path stroke="#0170c8" d="M26 6C10 6 20 40 6 46C20 52 10 86 26 86M274 6C290 6 280 40 294 46C280 52 290 86 274 86" /><path stroke="#8ec5f5" stroke-width="14" d="M60 22H150M60 46H214M60 70H180" /><path stroke="#1b96ff" stroke-width="14" d="M180 22H236" /></svg></div>
+  <div class="card out" style="top: 300px"><h3>Excel</h3><div class="grid"><u class="ok"></u><u></u><u class="ok"></u><u class="ok"></u><u class="ok"></u><u></u></div></div>
+</div>
+
+<div class="scene" id="s3">
+  <svg class="waves" style="height: 260px" viewBox="0 0 1200 260" preserveAspectRatio="none" fill="#1b96ff"><path opacity=".3" d="M0 90C200 10 400 30 620 100S1010 150 1200 50V260H0Z" /><path opacity=".45" d="M0 180C220 120 420 130 650 180S1020 210 1200 140V260H0Z" /></svg>
+  <div class="card win"><header><i></i><i></i><i></i></header><img src="web-desktop.webp" alt="" /></div>
+  <div class="phone"><img src="web-mobile.webp" alt="" /></div>
+  <svg style="right: 34px; top: 40px" width="70" height="70" viewBox="0 0 60 60" class="ink" stroke="#fff" stroke-width="7"><path d="M10 18 12 4M28 26 44 10M38 44 55 42" /></svg>
+</div>
+<script>document.getElementById('s' + (new URLSearchParams(location.search).get('n') ?? 1)).style.display = 'block';</script>
+</html>

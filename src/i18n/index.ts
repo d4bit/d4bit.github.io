@@ -1,11 +1,3 @@
-/**
- * Textos de la web en inglés y español. El inglés vive en "/" y es el idioma
- * por defecto; el español, en "/es/". Al añadir un texto hay que ponerlo en los
- * dos: si falta en español, `astro check` da error.
- *
- * Los cargos, los productos y las certificaciones se dejan en inglés, que es
- * como se usan en el sector también en España.
- */
 import cvEn from '../assets/cv.pdf';
 import cvEs from '../assets/cv.es.pdf';
 
@@ -13,8 +5,7 @@ export type Lang = 'en' | 'es';
 
 const en = {
   ogLocale: 'en_GB',
-  socialCard: '/social-card.jpg',
-  homeTitle: 'David Román | Salesforce Architect',
+  homeTitle: 'David Román | Salesforce Architect in Spain',
   metaDescription:
     'Salesforce architect in Spain with 13 certifications, including Application, Data and Sharing & Visibility Architect. Apex, LWC, integrations and Agentforce.',
   skip: 'Skip to content',
@@ -26,9 +17,9 @@ const en = {
   hero: {
     kicker: 'Professional Portfolio',
     intro:
-      'Specializing in the design of robust and scalable architectures. Focused on optimizing critical business processes within the Salesforce ecosystem.',
+      'Certified Salesforce architect based in Spain. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
     founder: ['Founder of', ', a Hispanic community dedicated to Salesforce training and professional growth.'],
-    contact: 'Contact Me',
+    contact: "Let's talk",
     photoAlt: 'David Román, in a navy blazer and light blue shirt',
     years: 'Years of experience',
     certs: 'Salesforce certs',
@@ -53,12 +44,12 @@ const en = {
     web: 'Frontend & Web',
     integrations: 'Integrations',
   },
-  certifications: { title: 'Certifications', open: 'View all', close: 'Close' },
+  certifications: { title: 'Salesforce Certifications', open: 'View all', close: 'Close' },
   experience: {
     title: 'Work Experience',
     present: 'Present',
     sirocco:
-      'Development of scalable solutions for international clients under SAFe methodology. Specialized in Apex, LWC, and complex integrations with deployment via Copado.',
+      'Development of scalable solutions for international clients under SAFe methodology. Specialized in Apex, Lightning Web Components (LWC) and complex integrations, with deployment via Copado.',
     inetum:
       'Technical reference in Salesforce architecture, designing secure and scalable solutions. Team leadership and definition of CI/CD strategies and system evolution.',
     omegaLead:
@@ -89,6 +80,7 @@ const en = {
     mailSubject: 'Hello from your portfolio',
     booking: 'Book a 30-minute call',
     cardTitle: 'Email me directly',
+    cardButton: 'Send me an email',
     cardText: 'A few lines are enough: who you are, what you need and how to reach you. I read every message myself.',
     linkedin: ['Prefer LinkedIn?', 'Message me there'],
     form: {
@@ -116,44 +108,32 @@ const en = {
     },
   },
   footer: {
-    about: 'Salesforce architect based in Spain. Apex, LWC, integrations and Agentforce.',
+    about: 'I design and build Salesforce solutions: Apex, LWC, integrations and Agentforce.',
+    facts: ['Spain (CET)', 'Spanish and English', 'Salesforce certifications'],
     elsewhere: 'Elsewhere',
     blog: 'ImpulsaForce blog',
     trailblazer: 'Trailblazer profile',
     community: 'ImpulsaForce is a community project, not a company.',
   },
+  notFound: {
+    title: 'Page not found — David Román',
+    heading: 'Page not found',
+    intro: 'This page does not exist or has moved. Everything about my work is on the home page.',
+    home: 'Go to home',
+  },
   blog: {
-    title: 'Writing — David Román',
-    description: 'Notes on Salesforce architecture: sharing and visibility, integration patterns, and Agentforce in practice.',
-    heading: 'Notes on Salesforce architecture',
-    intro:
-      'I am writing this in Spanish and English, because the good material on Salesforce architecture is almost all in English and the Spanish-speaking ecosystem deserves better than translated marketing copy.',
-    status:
-      'Nothing is published here yet. Until it is, I post regularly on LinkedIn — that is the honest place to follow along.',
-    follow: 'Follow on LinkedIn',
-    topicsTitle: 'What it will cover',
-    topics: [
-      {
-        title: 'Sharing and visibility, properly',
-        description:
-          'The model most orgs end up with, why it stops scaling, and how to reason about record access without guessing.',
-      },
-      {
-        title: 'Integrations that survive production',
-        description: 'Idempotency, retries, the outbox pattern, and the failure modes that only appear at volume.',
-      },
-      {
-        title: 'Agentforce without the theatre',
-        description: 'What it genuinely does on a normal org, what it costs, and the use cases worth saying no to.',
-      },
-    ],
+    title: 'Blog — David Román',
+    description: 'The ImpulsaForce blog is under construction. Notes on Salesforce architecture, coming later.',
+    heading: 'Blog under construction',
+    intro: 'I am preparing notes on Salesforce architecture, in Spanish and English. Until they are ready, you can find me on LinkedIn.',
+    follow: 'Follow me on LinkedIn',
+    home: 'Back to home',
   },
 };
 
 const es: typeof en = {
   ogLocale: 'es_ES',
-  socialCard: '/social-card-es.jpg',
-  homeTitle: 'David Román | Salesforce Architect',
+  homeTitle: 'David Román | Arquitecto Salesforce en España',
   metaDescription:
     'Arquitecto Salesforce en España con 13 certificaciones, entre ellas Application, Data y Sharing & Visibility Architect. Apex, LWC, integraciones y Agentforce.',
   skip: 'Saltar al contenido',
@@ -165,9 +145,9 @@ const es: typeof en = {
   hero: {
     kicker: 'Portfolio profesional',
     intro:
-      'Especializado en el diseño de arquitecturas robustas y escalables. Centrado en optimizar procesos de negocio críticos dentro del ecosistema Salesforce.',
+      'Arquitecto Salesforce certificado, en España. Diseño arquitecturas robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
     founder: ['Fundador de', ', una comunidad hispana dedicada a la formación en Salesforce y al crecimiento profesional.'],
-    contact: 'Contactar',
+    contact: 'Hablemos',
     photoAlt: 'David Román, con americana azul marino y camisa azul claro',
     years: 'Años de experiencia',
     certs: 'Certificaciones',
@@ -192,12 +172,12 @@ const es: typeof en = {
     web: 'Frontend y web',
     integrations: 'Integraciones',
   },
-  certifications: { title: 'Certificaciones', open: 'Ver todas', close: 'Cerrar' },
+  certifications: { title: 'Certificaciones Salesforce', open: 'Ver todas', close: 'Cerrar' },
   experience: {
     title: 'Experiencia',
     present: 'Actualidad',
     sirocco:
-      'Desarrollo de soluciones escalables para clientes internacionales con metodología SAFe. Especializado en Apex, LWC e integraciones complejas, con despliegue mediante Copado.',
+      'Desarrollo de soluciones escalables para clientes internacionales con metodología SAFe. Especializado en Apex, Lightning Web Components (LWC) e integraciones complejas, con despliegue mediante Copado.',
     inetum:
       'Referente técnico en arquitectura Salesforce, con el diseño de soluciones seguras y escalables. Liderazgo de equipo y definición de estrategias de CI/CD y de la evolución del sistema.',
     omegaLead:
@@ -228,6 +208,7 @@ const es: typeof en = {
     mailSubject: 'Te escribo desde tu portfolio',
     booking: 'Reservar una llamada de 30 minutos',
     cardTitle: 'Escríbeme directamente',
+    cardButton: 'Enviarme un correo',
     cardText: 'Con unas líneas basta: quién eres, qué necesitas y cómo contactar contigo. Leo todos los mensajes yo mismo.',
     linkedin: ['¿Prefieres LinkedIn?', 'Escríbeme por allí'],
     form: {
@@ -255,49 +236,37 @@ const es: typeof en = {
     },
   },
   footer: {
-    about: 'Arquitecto Salesforce en España. Apex, LWC, integraciones y Agentforce.',
+    about: 'Diseño y construyo soluciones en Salesforce: Apex, LWC, integraciones y Agentforce.',
+    facts: ['España (CET)', 'Español e inglés', 'certificaciones Salesforce'],
     elsewhere: 'También en',
     blog: 'Blog de ImpulsaForce',
     trailblazer: 'Perfil de Trailblazer',
     community: 'ImpulsaForce es un proyecto de comunidad, no una empresa.',
   },
+  notFound: {
+    title: 'Página no encontrada — David Román',
+    heading: 'Página no encontrada',
+    intro: 'Esta página no existe o ha cambiado de sitio. Todo sobre mi trabajo está en la portada.',
+    home: 'Ir al inicio',
+  },
   blog: {
-    title: 'Artículos — David Román',
-    description: 'Notas sobre arquitectura Salesforce: permisos y visibilidad, patrones de integración y Agentforce en la práctica.',
-    heading: 'Notas sobre arquitectura Salesforce',
-    intro:
-      'Escribo en español y en inglés, porque casi todo el buen material sobre arquitectura Salesforce está en inglés y la comunidad hispanohablante merece algo mejor que textos comerciales traducidos.',
-    status: 'Aquí todavía no hay nada publicado. Mientras tanto, publico con regularidad en LinkedIn: es el mejor sitio para seguirme.',
-    follow: 'Seguir en LinkedIn',
-    topicsTitle: 'De qué hablaré',
-    topics: [
-      {
-        title: 'Permisos y visibilidad, bien hechos',
-        description:
-          'El modelo con el que acaban la mayoría de las orgs, por qué deja de escalar y cómo razonar el acceso a los registros sin adivinar.',
-      },
-      {
-        title: 'Integraciones que aguantan en producción',
-        description: 'Idempotencia, reintentos, el patrón outbox y los fallos que solo aparecen con volumen.',
-      },
-      {
-        title: 'Agentforce sin teatro',
-        description: 'Qué hace de verdad en una org normal, cuánto cuesta y a qué casos de uso conviene decir que no.',
-      },
-    ],
+    title: 'Blog — David Román',
+    description: 'El blog de ImpulsaForce está en construcción. Más adelante, notas sobre arquitectura Salesforce.',
+    heading: 'Blog en construcción',
+    intro: 'Estoy preparando notas sobre arquitectura Salesforce, en español y en inglés. Mientras tanto, me encuentras en LinkedIn.',
+    follow: 'Sígueme en LinkedIn',
+    home: 'Volver al inicio',
   },
 };
 
 const texts = { en, es };
 const cv = { en: cvEn, es: cvEs };
 
-/** Uso en un componente: const { lang, t, href } = useI18n(Astro.currentLocale); */
 export function useI18n(locale: string | undefined) {
   const lang: Lang = locale === 'es' ? 'es' : 'en';
   return { lang, t: texts[lang], cv: cv[lang], href: (path: string) => localePath(path, lang) };
 }
 
-/** "/blog" -> "/es/blog" en español; en inglés queda igual. */
 export function localePath(path: string, lang: Lang) {
   return lang === 'es' ? `/es${path}` : path;
 }

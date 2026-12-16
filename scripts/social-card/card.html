@@ -1,41 +1,52 @@
 <!doctype html>
-<!--
-  Banner que sale al compartir la web (LinkedIn, WhatsApp, Slack).
-  Para rehacerlo: abrir este archivo a 1200x630, capturarlo y guardarlo en
-  public/social-card.jpg. Con ?lang=es sale en español, para public/social-card-es.jpg.
--->
 <html lang="en">
 <meta charset="utf-8" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
+  :root { --dark: #032d60; --blue: #0176d3; --light: #1b96ff; --sky: #8ec5f5; --mist: #eef5fd; }
   * { margin: 0; box-sizing: border-box; }
-  body { width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: Inter, sans-serif; color: #032d60; background: #fff;
-    background-image: linear-gradient(to right, rgb(1 118 211 / .09) 1px, transparent 1px), linear-gradient(to bottom, rgb(1 118 211 / .09) 1px, transparent 1px); background-size: 60px 60px; }
-  .field { position: absolute; left: 690px; right: 0; top: 0; bottom: 0; background: radial-gradient(circle at 50% 35%, #1b96ff, #0176d3 60%, #0262b1); border-top-left-radius: 90px; }
-  .me { position: absolute; right: -8px; bottom: -118px; height: 700px; }
-  .m { position: absolute; filter: drop-shadow(0 10px 12px rgb(3 20 45 / .4)); }
-  .text { position: absolute; left: 72px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; }
-  h1 { font-size: 98px; line-height: .98; font-weight: 900; letter-spacing: -.035em; }
-  h2 { margin-top: 26px; font-size: 41px; font-weight: 600; color: #0176d3; letter-spacing: -.01em; }
-  p { margin-top: 30px; padding-left: 20px; border-left: 5px solid #0176d3; font-size: 28px; line-height: 1.4; font-weight: 500; color: #3b4a5f; }
-  .url { margin-top: 40px; align-self: flex-start; background: #032d60; color: #fff; font-weight: 600; font-size: 27px; padding: 14px 26px; border-radius: 16px; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: Inter, sans-serif; color: var(--dark); background: var(--mist); }
+  body > * { position: absolute; }
+  .sea { left: 0; bottom: 0; width: 1200px; height: 270px; color: var(--sky); }
+  h1 { left: 64px; top: 92px; font-size: 124px; line-height: .94; font-weight: 800; letter-spacing: -.05em; }
+  h2 { left: 68px; top: 350px; font-size: 49px; line-height: 1; font-weight: 700; color: var(--blue); letter-spacing: -.03em; white-space: nowrap; }
+  p { left: 69px; top: 424px; font-size: 29px; line-height: 1.4; font-weight: 600; color: var(--dark); }
+  .stage { left: 640px; top: 18px; width: 530px; height: 580px; }
+  .stage > * { position: absolute; }
+  .m { filter: drop-shadow(0 8px 9px rgb(3 20 45 / .35)); }
+  .star { left: -18px; top: 92px; width: 150px; filter: drop-shadow(0 9px 10px rgb(3 20 45 / .35)); }
+  .hex { right: -12px; top: 40px; width: 166px; height: 182px; filter: drop-shadow(0 10px 11px rgb(3 20 45 / .35)); }
+  .hex div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+  .hex b { font-size: 74px; line-height: .95; font-weight: 800; letter-spacing: -.04em; }
+  .hex small { margin-top: 4px; font-size: 16px; font-weight: 600; color: #b9dcfa; }
 </style>
-<div class="field"></div>
-<img class="me" src="../../src/assets/portrait-cutout.webp" alt="" />
-<img class="m" style="left: 634px; bottom: 14px; height: 268px" src="../../src/assets/mascots/bear.webp" alt="" />
-<img class="m" style="left: 778px; bottom: 8px; height: 146px" src="../../src/assets/mascots/astro.webp" alt="" />
-<img class="m" style="right: 14px; bottom: 12px; height: 226px" src="../../src/assets/mascots/fox-and-friend.webp" alt="" />
-<div class="text">
-  <h1>David<br />Román</h1>
-  <h2>Salesforce Architect</h2>
-  <p>13 Salesforce certifications<br />Apex, LWC, integrations, Agentforce</p>
-  <span class="url">d4bit.github.io</span>
+<svg class="sea" viewBox="0 0 1200 270" preserveAspectRatio="none" fill="currentColor">
+  <path opacity=".3" d="M0 60C200 -20 380 10 600 75S1010 110 1200 20V270H0Z" />
+  <path opacity=".4" d="M0 130C190 175 380 190 620 140S1020 70 1200 115V270H0Z" />
+  <path opacity=".65" d="M0 225C210 160 420 165 650 212S1040 235 1200 180V270H0Z" />
+</svg>
+<h1>David<br />Román</h1>
+<h2>Salesforce Architect</h2>
+<p>Apex, LWC, integrations<br />and Agentforce</p>
+<div class="stage">
+  <svg style="inset: 0; filter: drop-shadow(0 16px 20px rgb(3 45 96 / .25))" width="530" height="580" viewBox="0 0 530 580">
+    <defs>
+      <radialGradient id="g" cx=".5" cy=".4" r=".65"><stop stop-color="#1b96ff" /><stop offset="1" stop-color="#0176d3" /></radialGradient>
+      <mask id="h"><polygon points="265,30 487,155 487,425 265,550 43,425 43,155" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round" /></mask>
+    </defs>
+    <g mask="url(#h)"><rect width="530" height="580" fill="url(#g)" /><image href="../../src/assets/portrait-cutout.webp" x="12" y="46" width="506" height="534" preserveAspectRatio="xMidYMin slice" /></g>
+  </svg>
+  <img class="star" src="../../src/assets/all-star-ranger.png" alt="" />
+  <div class="hex">
+    <svg width="166" height="182" viewBox="0 0 420 460">
+      <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#032d60" /><stop offset="1" stop-color="#02498f" /></linearGradient></defs>
+      <g stroke-linejoin="round"><polygon points="210,24 396,128 396,332 210,436 24,332 24,128" fill="#8ec5f5" stroke="#8ec5f5" stroke-width="48" /><polygon points="210,34 387,133 387,327 210,426 33,327 33,133" fill="url(#f)" stroke="url(#f)" stroke-width="48" /></g>
+    </svg>
+    <div><b>13</b><small>Salesforce certs</small></div>
+  </div>
+  <svg style="right: -18px; top: 6px" width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#8ec5f5" stroke-width="7" stroke-linecap="round"><path d="M10 18 12 4M28 26 44 10M38 44 55 42" /></svg>
+  <img class="m" style="left: -18px; bottom: -8px; height: 250px" src="../../src/assets/mascots/bear.webp" alt="" />
+  <img class="m" style="left: 122px; bottom: -14px; height: 136px" src="../../src/assets/mascots/astro.webp" alt="" />
+  <img class="m" style="right: -14px; bottom: -8px; height: 208px" src="../../src/assets/mascots/fox-and-friend.webp" alt="" />
 </div>
-<script>
-  if (new URLSearchParams(location.search).get('lang') === 'es') {
-    document.documentElement.lang = 'es';
-    document.querySelector('p').innerHTML = '13 certificaciones Salesforce<br />Apex, LWC, integraciones, Agentforce';
-    document.querySelector('.url').textContent = 'd4bit.github.io/es';
-  }
-</script>
 </html>
