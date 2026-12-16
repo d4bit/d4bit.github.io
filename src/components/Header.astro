@@ -6,8 +6,8 @@
  *
  * Sticky, so the CV download is reachable from anywhere on the page.
  */
-import SocialIcons from './SocialIcons.astro';
 import logoImg from '../assets/logo.png';
+import CvButton from './CvButton.astro';
 import { site } from '../config/site';
 import { useI18n, localePath } from '../i18n';
 
@@ -16,7 +16,7 @@ interface Props {
   path: string;
 }
 
-const { lang, t, cv, href } = useI18n(Astro.currentLocale);
+const { lang, t, href } = useI18n(Astro.currentLocale);
 const { path } = Astro.props;
 const languages = [
   { code: 'en', name: 'English' },
@@ -24,16 +24,17 @@ const languages = [
 ] as const;
 
 const navigation = [
-  { label: t.nav.experience, href: href('/#experience') },
-  { label: t.nav.blog, href: href('/blog') },
+  { label: t.nav.home, href: href('/'), current: path === '/' },
+  { label: t.nav.experience, href: href('/#experience'), current: false },
+  { label: t.nav.blog, href: href('/blog'), current: path === '/blog' },
 ];
 ---
 <div id="app-header">
-  <nav class="sticky w-full top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-900/90 dark:text-white border-b-2 border-sf-blue shadow-sf transition-all duration-500">
+  <nav class="sticky w-full top-0 z-50 bg-sf-mist dark:bg-gray-900 dark:text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20 gap-2 sm:gap-4">
 
-        <a href={href('/')} class="flex-shrink-0 flex items-center gap-3 group" aria-label={`${site.person.name} — ${t.nav.home}`}>
+        <a href={href('/')} class="flex-shrink-0 flex items-center gap-3 group" aria-label={`${site.person.name} — ${t.nav.home.toLowerCase()}`}>
           <img src={logoImg.src} alt="" width="40" height="40" class="hidden min-[370px]:block w-10 h-10 object-contain transition-transform group-hover:scale-105" />
           <span class="flex flex-col leading-none">
             <span class="font-bold text-lg lg:text-xl text-sf-dark dark:text-white tracking-tight">
@@ -50,7 +51,8 @@ const navigation = [
             {navigation.map((item) => (
               <a
                 href={item.href}
-                class="text-sf-dark dark:text-white hover:text-sf-blue dark:hover:text-sf-light font-medium transition-colors duration-300"
+                aria-current={item.current ? 'page' : undefined}
+                class="nav-link relative py-1 text-sf-dark dark:text-white hover:text-sf-blue dark:hover:text-sf-light font-medium transition-colors duration-300"
               >
                 {item.label}
               </a>
@@ -59,11 +61,7 @@ const navigation = [
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="hidden lg:block">
-            <SocialIcons />
-          </div>
-
-          <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-800 p-1 text-xs font-bold">
+          <div class="flex items-center rounded-lg bg-sf-sky/25 dark:bg-gray-800 p-1 text-xs font-bold">
             {languages.map(({ code, name }) => (
               <a
                 href={localePath(path, code)}
@@ -83,19 +81,12 @@ const navigation = [
             ))}
           </div>
 
-          <a
-            href={cv}
-            download={t.cvFile}
-            class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-sf-blue text-white rounded-xl font-semibold text-sm hover:bg-sf-dark transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
-            {t.downloadCv}
-          </a>
+          <CvButton class="hidden sm:inline-flex ml-2 px-5 py-2.5 text-sm" />
 
           <button
             id="menu-toggle"
             type="button"
-            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-sf-dark rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-sf-blue dark:text-white dark:hover:bg-gray-700"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-sf-dark rounded-lg md:hidden hover:bg-sf-sky/20 focus:outline-none focus:ring-2 focus:ring-sf-blue dark:text-white dark:hover:bg-gray-700"
             aria-expanded="false"
             aria-controls="mobile-menu"
           >
@@ -110,24 +101,17 @@ const navigation = [
       </div>
     </div>
 
-    <div id="mobile-menu" inert class="md:hidden bg-white dark:bg-gray-800 shadow-xl">
+    <div id="mobile-menu" inert class="md:hidden bg-sf-mist dark:bg-gray-800">
       <div class="min-h-0 overflow-hidden"><div class="px-4 pt-2 pb-6 space-y-1">
         {navigation.map((item) => (
           <a
             href={item.href}
-            class="block px-3 py-3 rounded-md text-base font-medium text-sf-dark dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            class="block px-3 py-3 rounded-md text-base font-medium text-sf-dark dark:text-white hover:bg-sf-sky/20 dark:hover:bg-gray-700 transition-colors"
           >
             {item.label}
           </a>
         ))}
-        <a
-          href={cv}
-            download={t.cvFile}
-          class="flex items-center justify-center gap-2 mt-3 px-3 py-3 rounded-xl text-base font-bold bg-sf-blue text-white"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
-            {t.downloadCv}
-        </a>
+        <CvButton class="flex mt-4 px-3 py-3.5" />
       </div></div>
     </div>
   </nav>
@@ -150,6 +134,22 @@ const navigation = [
 </script>
 
 <style>
+  /* Rayita bajo la página actual; al pasar el ratón se traza en las demás. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sf-blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .nav-link:hover::after, .nav-link[aria-current]::after { transform: none; }
+
   /* El menú se despliega desde la cabecera y las tres rayas pasan a ser un aspa. */
   #mobile-menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease-in; }
   #mobile-menu[data-open] { grid-template-rows: 1fr; transition: grid-template-rows 0.4s var(--ease-out); }

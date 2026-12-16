@@ -18,7 +18,7 @@ const { t } = useI18n(Astro.currentLocale);
   description={t.blog.description}
   path="/blog"
   indexable={false}
-  mainClass="bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 transition-colors"
+  mainClass="bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-100 transition-colors"
 >
   <section class="py-24 px-4">
     <div class="max-w-3xl mx-auto">
@@ -46,7 +46,7 @@ const { t } = useI18n(Astro.currentLocale);
         </a>
       </div>
 
-      <div class="mt-20 pt-12 border-t border-gray-200 dark:border-gray-700">
+      <div class="mt-20 pt-12 border-t border-sf-sky/30 dark:border-gray-700">
         <h2 class="text-2xl font-bold text-sf-dark dark:text-white mb-8">{t.blog.topicsTitle}</h2>
         <ul class="space-y-8">
           {t.blog.topics.map((topic) => (

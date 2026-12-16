@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import Doodle from './Doodle.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { certifications } from '../config/certifications';
 import { useI18n } from '../i18n';
@@ -6,13 +8,6 @@ import { useI18n } from '../i18n';
 const { t } = useI18n(Astro.currentLocale);
 
 type ThemeKey = 'cloud' | 'sfDev' | 'logic' | 'web';
-
-const themeClasses: Record<ThemeKey, string> = {
-    cloud: "bg-indigo-50/80 text-indigo-800 dark:text-indigo-300 dark:bg-indigo-900/40 border-indigo-100 dark:border-indigo-800",
-    sfDev: "bg-sky-50/80 text-sky-800 dark:text-sky-300 dark:bg-sky-900/40 border-sky-100 dark:border-sky-800",
-    logic: "bg-emerald-50/80 text-emerald-800 dark:text-emerald-300 dark:bg-emerald-900/40 border-emerald-100 dark:border-emerald-800",
-    web: "bg-orange-50/80 text-orange-800 dark:text-orange-300 dark:bg-orange-900/40 border-orange-100 dark:border-orange-800"
-};
 
 const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
     { name: "Sales Cloud", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJM0K9gRRQ5NkZAt4krbMQz1PumLjEb3N8dg&s", theme: "cloud" },
@@ -61,28 +56,30 @@ const groupedStack = categories.map(cat => ({
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" class="animated-grid">
             <defs>
                 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00A1E0" stroke-width="1.5" class="grid-path" />
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--sf-blue)" stroke-width="1.5" class="grid-path" />
                 </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
     </div>
+    <Doodle name="loops" class="absolute left-0 bottom-5 w-64 sm:w-80 lg:bottom-10 lg:w-[26rem]" />
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 relative z-10">
         
         <div>
             <h2 data-reveal="title" class="text-3xl font-bold mb-8 text-sf-dark dark:text-white flex items-center gap-3">
                 <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span> {t.stack.title}
+                <Doodle name="arrow" class="w-20 sm:w-24 -mt-3 -mb-8 sm:ml-2" />
             </h2>
             <div class="space-y-10 mb-20">
                 {groupedStack.map((group) => (
                     <div class="group/category">
-                        <h3 class="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-white font-bold mb-4 flex items-center gap-2">
+                        <h3 class="text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-white font-bold mb-4 flex items-center gap-2">
                             {group.label}
                         </h3>
                         <div data-reveal="tags" class="flex flex-wrap gap-3">
                             {group.items.map((tech, i) => (
-                                <span style={`--i:${i}`} class={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl font-medium text-xs transition-all shadow-sm border hover:border-sf-blue hover:-translate-y-1 cursor-default backdrop-blur-md ${themeClasses[tech.theme]}`}>
-                                    <img src={tech.logo} alt={tech.name} class="w-4 h-4 object-contain flex-shrink-0" />
+                                <span style={`--i:${i}`} class={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl font-medium text-xs transition-all shadow-sm border hover:border-sf-blue hover:-translate-y-1 cursor-default bg-sf-mist text-sf-dark border-sf-sky/40 dark:bg-gray-800 dark:text-white dark:border-gray-600`}>
+                                    <img src={tech.logo} alt="" loading="lazy" decoding="async" class="w-4 h-4 object-contain flex-shrink-0" />
                                     {tech.name}
                                 </span>
                             ))}
@@ -91,9 +88,10 @@ const groupedStack = categories.map(cat => ({
                 ))}
             </div>
             
-            <div class="flex justify-between items-center mb-8">
+            <div id="certifications" class="flex justify-between items-center mb-8 scroll-mt-28">
                 <h2 data-reveal="title" class="text-3xl font-bold text-sf-dark dark:text-white flex items-center gap-3">
-                    <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span> {t.certifications.title} ({certifications.length})
+                    <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span>
+                    <span>{t.certifications.title} <span class="relative inline-block sm:ml-1.5">({certifications.length})<Doodle name="circle" class="absolute left-1/2 top-1/2 w-[138%] max-w-none -translate-x-1/2 -translate-y-1/2" /></span></span>
                 </h2>
                 <button id="toggle-certs" type="button" aria-expanded="false" aria-controls="cert-full-list" class="group text-xs font-bold uppercase tracking-widest text-sf-blue dark:text-sf-light flex items-center gap-2 outline-none cursor-pointer">
                     <span id="btn-text" data-open={t.certifications.open} data-close={t.certifications.close}>{t.certifications.open}</span>
@@ -104,16 +102,16 @@ const groupedStack = categories.map(cat => ({
             </div>
 
             <div id="cert-panel" class="mb-16">
-                <div id="cert-scroll-container" class="bg-gray-50/50 dark:bg-gray-800 backdrop-blur-lg p-6 rounded-3xl h-[400px] overflow-hidden relative border border-gray-100 dark:border-gray-600 shadow-inner block" data-loop>
-                    <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-gray-50 dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
+                <div id="cert-scroll-container" class="bg-sf-mist dark:bg-gray-800 p-6 rounded-3xl h-[400px] overflow-hidden relative border border-sf-sky/30 dark:border-gray-600 shadow-inner block" data-loop>
+                    <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-sf-mist dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
                     
                     <div data-belt class="animate-vertical-scroll space-y-4 py-2">
                         {[...certifications, ...certifications].map((cert) => (
                             <a href={cert.url} target="_blank" rel="noopener noreferrer" 
-                               class="block bg-white dark:bg-gray-700/50 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-600 hover:border-sf-blue hover:scale-[1.02] transition-all duration-300 relative z-20">
+                               class="block bg-white dark:bg-gray-700/50 p-4 rounded-2xl shadow-sm border border-sf-sky/30 dark:border-gray-600 hover:border-sf-blue hover:scale-[1.02] transition-all duration-300 relative z-20">
                                 <div class="flex items-center gap-4">
-                                    <div class="w-12 h-12 flex-shrink-0 bg-gray-50 dark:bg-gray-700 rounded-lg p-1 flex items-center justify-center">
-                                        <img src={cert.logo} alt="" class="max-w-full max-h-full object-contain" />
+                                    <div class="w-12 h-12 flex-shrink-0 bg-sf-mist dark:bg-gray-700 rounded-lg p-1 flex items-center justify-center">
+                                        <Image src={cert.logo} width={96} height={94} alt="" class="max-w-full max-h-full object-contain" />
                                     </div>
                                     <p class="font-bold text-sf-dark dark:text-white text-sm leading-tight">{cert.title}</p>
                                 </div>
@@ -121,15 +119,15 @@ const groupedStack = categories.map(cat => ({
                         ))}
                     </div>
 
-                    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gray-50 dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sf-mist dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
                 </div>
 
                 <div id="cert-full-list" class="hidden space-y-4">
                     {certifications.map((cert) => (
                         <a href={cert.url} target="_blank" rel="noopener noreferrer" 
-                           class="block bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-600 hover:border-sf-blue transition-all">
+                           class="block bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-sf-sky/30 dark:border-gray-600 hover:border-sf-blue transition-all">
                             <div class="flex items-center gap-4">
-                                <img src={cert.logo} alt="" class="w-12 h-12 object-contain" />
+                                <Image src={cert.logo} width={96} height={94} alt="" class="w-12 h-12 object-contain" />
                                 <p class="font-bold text-sf-dark dark:text-white text-sm">{cert.title}</p>
                             </div>
                         </a>

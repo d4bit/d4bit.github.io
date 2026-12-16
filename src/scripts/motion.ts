@@ -24,7 +24,7 @@ function count(el: HTMLElement, delay: number) {
 
 /*
  * 1. Bloques: se animan cada vez que entran en pantalla, bajando o subiendo.
- *    Se preparan al salir del todo y entran al asomar un 12 %; ese margen evita
+ *    Se preparan al salir del todo y entran al asomar un 6 %; ese margen evita
  *    que parpadeen si te quedas justo en el borde.
  */
 if (!calm) {
@@ -65,7 +65,7 @@ if (!calm) {
         if (figure) count(figure, turn * 90);
       }
     },
-    { rootMargin: '-12% 0px' },
+    { rootMargin: '-6% 0px' },
   );
 
   document.querySelectorAll('[data-reveal]').forEach((el) => {
@@ -101,10 +101,10 @@ document.querySelectorAll<HTMLElement>('[data-belt]').forEach((belt) => {
   belt.addEventListener('focusout', () => glideTo(1));
 });
 
-/* 4. Cifras de la portada al cargar: cuentan mientras aparece su recuadro. */
+/* 4. Cifras de la portada al cargar: cuentan mientras aparecen. */
 if (!calm) {
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-    const entrance = el.closest('.chip')?.getAnimations()[0];
+    const entrance = el.closest('[data-reveal]')?.getAnimations()[0];
     const delay = Number(entrance?.effect?.getTiming().delay ?? 0);
     const elapsed = Number(entrance?.currentTime ?? Infinity);
     if (elapsed < delay) count(el, delay - elapsed); // si ya se ve, no se toca
@@ -137,13 +137,18 @@ if (!calm) {
 /* 6. Barra de avance: sigue al desplazamiento y llega al borde al final. */
 const progress = document.getElementById('scroll-progress');
 if (progress) {
+  let distance = 0;
   const update = () => {
-    const distance = document.documentElement.scrollHeight - window.innerHeight;
     // Al final se redondea a 1: con zoom, scrollY puede quedarse medio píxel corto.
     const done = distance > 0 ? window.scrollY / distance : 0;
     progress.style.scale = `${done > 0.998 ? 1 : Math.max(done, 0)} 1`;
   };
   window.addEventListener('scroll', update, { passive: true });
   // La altura cambia al desplegar las certificaciones o al cargar imágenes.
-  new ResizeObserver(update).observe(document.documentElement);
+  const measure = () => {
+    distance = document.documentElement.scrollHeight - window.innerHeight;
+    update();
+  };
+  window.addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(document.documentElement);
 }

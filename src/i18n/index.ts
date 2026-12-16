@@ -22,7 +22,7 @@ const en = {
   download: 'Download',
   cvFile: 'David_Roman_CV.pdf',
   backToTop: 'Back to top',
-  nav: { home: 'home', experience: 'Experience', blog: 'Blog', menu: 'Open main menu' },
+  nav: { home: 'Home', experience: 'Experience', blog: 'Blog', menu: 'Open main menu' },
   hero: {
     kicker: 'Professional Portfolio',
     intro:
@@ -30,9 +30,10 @@ const en = {
     founder: ['Founder of', ', a Hispanic community dedicated to Salesforce training and professional growth.'],
     contact: 'Contact Me',
     photoAlt: 'David Román, in a navy blazer and light blue shirt',
-    years: ['Years of', 'experience'],
+    years: 'Years of experience',
     certs: 'Salesforce certs',
     projects: 'Projects',
+    sealLabel: 'All-Star Ranger: see my Trailblazer profile',
   },
   clients: 'Brands I have delivered Salesforce work for',
   work: {
@@ -160,7 +161,7 @@ const es: typeof en = {
   download: 'Descargar',
   cvFile: 'CV_David_Roman.pdf',
   backToTop: 'Volver arriba',
-  nav: { home: 'inicio', experience: 'Experiencia', blog: 'Blog', menu: 'Abrir el menú' },
+  nav: { home: 'Inicio', experience: 'Experiencia', blog: 'Blog', menu: 'Abrir el menú' },
   hero: {
     kicker: 'Portfolio profesional',
     intro:
@@ -168,9 +169,10 @@ const es: typeof en = {
     founder: ['Fundador de', ', una comunidad hispana dedicada a la formación en Salesforce y al crecimiento profesional.'],
     contact: 'Contactar',
     photoAlt: 'David Román, con americana azul marino y camisa azul claro',
-    years: ['Años de', 'experiencia'],
+    years: 'Años de experiencia',
     certs: 'Certificaciones',
     projects: 'Proyectos',
+    sealLabel: 'All-Star Ranger: ver mi perfil de Trailblazer',
   },
   clients: 'Marcas para las que he trabajado con Salesforce',
   work: {

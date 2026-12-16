@@ -1,0 +1,33 @@
+---
+/**
+ * Botón de descargar el CV: azul noche con un filo de luz que da la vuelta al
+ * borde. Es el mismo en la cabecera, el menú móvil, la portada y el flotante;
+ * el tamaño y el display se dan con `class`.
+ */
+import { useI18n } from '../i18n';
+
+interface Props {
+  class?: string;
+  /** En móvil deja solo "CV", para no tapar contenido. */
+  compact?: boolean;
+}
+
+const { class: className, compact = false } = Astro.props;
+const { t, cv } = useI18n(Astro.currentLocale);
+---
+<a href={cv} download={t.cvFile} aria-label={t.downloadCv} class:list={['btn-cv light-edge items-center justify-center gap-2.5 rounded-full font-bold text-white whitespace-nowrap', className]}>
+  <span class="edge" aria-hidden="true"></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
+  {compact ? <span><span class="hidden sm:inline">{t.download}&nbsp;</span>CV</span> : t.downloadCv}
+</a>
+
+<style>
+  .btn-cv {
+    background: var(--sf-night);
+    box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--sf-dark) 60%, transparent);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  .btn-cv:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -8px color-mix(in srgb, var(--sf-dark) 70%, transparent); }
+  .btn-cv:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+  .btn-cv:focus-visible { outline: 3px solid var(--sf-light); outline-offset: 5px; }
+</style>
