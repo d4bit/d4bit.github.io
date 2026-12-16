@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import Doodle from './Doodle.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { certifications } from '../config/certifications';
@@ -111,7 +110,7 @@ const groupedStack = categories.map(cat => ({
                                class="block bg-white dark:bg-gray-700/50 p-4 rounded-2xl shadow-sm border border-sf-sky/30 dark:border-gray-600 hover:border-sf-blue hover:scale-[1.02] transition-all duration-300 relative z-20">
                                 <div class="flex items-center gap-4">
                                     <div class="w-12 h-12 flex-shrink-0 bg-sf-mist dark:bg-gray-700 rounded-lg p-1 flex items-center justify-center">
-                                        <Image src={cert.logo} width={96} height={94} alt="" class="max-w-full max-h-full object-contain" />
+                                        <img src={cert.logo} width="96" height="94" loading="lazy" decoding="async" alt="" class="max-w-full max-h-full object-contain" />
                                     </div>
                                     <p class="font-bold text-sf-dark dark:text-white text-sm leading-tight">{cert.title}</p>
                                 </div>
@@ -127,7 +126,7 @@ const groupedStack = categories.map(cat => ({
                         <a href={cert.url} target="_blank" rel="noopener noreferrer" 
                            class="block bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-sf-sky/30 dark:border-gray-600 hover:border-sf-blue transition-all">
                             <div class="flex items-center gap-4">
-                                <Image src={cert.logo} width={96} height={94} alt="" class="w-12 h-12 object-contain" />
+                                <img src={cert.logo} width="96" height="94" loading="lazy" decoding="async" alt="" class="w-12 h-12 object-contain" />
                                 <p class="font-bold text-sf-dark dark:text-white text-sm">{cert.title}</p>
                             </div>
                         </a>
