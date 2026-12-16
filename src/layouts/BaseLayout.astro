@@ -148,6 +148,14 @@ const personSchema = {
   </main>
   <Footer />
 
+  {/* Avance de lectura: se llena de izquierda a derecha al bajar. */}
+  <div
+    id="scroll-progress"
+    class="fixed inset-x-0 bottom-0 z-[60] h-1 bg-sf-blue origin-left scale-x-0 pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+
   <script>
     import '../scripts/motion';
 

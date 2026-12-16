@@ -133,3 +133,17 @@ if (!calm) {
     mascot.addEventListener('click', hop);
   });
 }
+
+/* 6. Barra de avance: sigue al desplazamiento y llega al borde al final. */
+const progress = document.getElementById('scroll-progress');
+if (progress) {
+  const update = () => {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    // Al final se redondea a 1: con zoom, scrollY puede quedarse medio píxel corto.
+    const done = distance > 0 ? window.scrollY / distance : 0;
+    progress.style.scale = `${done > 0.998 ? 1 : Math.max(done, 0)} 1`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  // La altura cambia al desplegar las certificaciones o al cargar imágenes.
+  new ResizeObserver(update).observe(document.documentElement);
+}
