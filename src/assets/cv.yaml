@@ -9,7 +9,7 @@ cv:
   sections:
     summary:
       - |
-        Salesforce Developer with 4 years of experience designing scalable and secure solutions within consulting environments.  Specialized in Apex, Lightning Web Components, integrations, data architecture, and process automation.  Proven ability to lead technical teams, define architectures, and deliver high-impact solutions across multiple industries.
+        Salesforce Architect with 5+ years of experience designing scalable and secure solutions within consulting environments.  Specialized in Apex, Lightning Web Components, integrations, data architecture, and process automation.  Proven ability to lead technical teams, define architectures, and deliver high-impact solutions across multiple industries.
     experience:
       - company: "Sirocco Group"
         position: "Salesforce Developer"
@@ -242,6 +242,6 @@ locale:
     - "November"
     - "December"
 rendercv_settings:
-  date: "2026-01-09"
+  date: "2026-12-16"
   bold_keywords: []
   sort_entries: "none"

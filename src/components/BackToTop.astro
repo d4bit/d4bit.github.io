@@ -1,54 +1,49 @@
 ---
-// src/components/BackToTop.astro
+/** Botones flotantes: descargar el CV y volver arriba. Aparecen juntos al bajar. */
+import { useI18n } from '../i18n';
+
+const { t, cv } = useI18n(Astro.currentLocale);
 ---
 
-<button
-  id="back-to-top"
-  class="fixed bottom-8 right-8 z-50 p-4 rounded-2xl bg-sf-blue text-white shadow-2xl shadow-sf-blue/30 translate-y-20 opacity-0 transition-all duration-500 hover:bg-sf-dark hover:-translate-y-1 active:scale-95 invisible cursor-pointer backdrop-blur-md border border-white/10"
-  aria-label="Volver arriba"
+<div
+  id="floating-actions"
+  class="fixed bottom-8 right-8 z-50 flex items-stretch gap-3 translate-y-6 opacity-0 invisible transition-all duration-200"
 >
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    class="w-6 h-6" 
-    fill="none" 
-    viewBox="0 0 24 24" 
-    stroke="currentColor"
+  <a
+    href={cv}
+    download={t.cvFile}
+    aria-label={t.downloadCv}
+    class="inline-flex items-center gap-2 px-5 rounded-2xl bg-sf-dark text-white font-semibold shadow-2xl shadow-sf-blue/30 border border-white/10 transition-all duration-300 hover:bg-sf-blue hover:-translate-y-1 active:scale-95"
   >
-    <path 
-      stroke-linecap="round" 
-      stroke-linejoin="round" 
-      stroke-width="3" 
-      d="M5 15l7-7 7 7" 
-    />
-  </svg>
-</button>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
+    <span><span class="hidden sm:inline">{t.download}&nbsp;</span>CV</span>
+  </a>
+
+  <button
+    id="back-to-top"
+    type="button"
+    class="p-4 rounded-2xl bg-sf-blue text-white shadow-2xl shadow-sf-blue/30 border border-white/10 transition-all duration-300 hover:bg-sf-dark hover:-translate-y-1 active:scale-95 cursor-pointer"
+    aria-label={t.backToTop}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+</div>
 
 <script>
-  // Función principal
-  const initBackToTop = () => {
-    const btn = document.getElementById('back-to-top');
-    if (!btn) return;
+  const actions = document.getElementById('floating-actions');
 
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        btn.classList.remove('translate-y-20', 'opacity-0', 'invisible');
-        btn.classList.add('translate-y-0', 'opacity-100', 'visible');
-      } else {
-        btn.classList.add('translate-y-20', 'opacity-0', 'invisible');
-        btn.classList.remove('translate-y-0', 'opacity-100', 'visible');
-      }
-    };
-
-    // Escuchar scroll y click
-    window.addEventListener('scroll', handleScroll);
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  const update = () => {
+    const show = window.scrollY > 300;
+    for (const name of ['translate-y-6', 'opacity-0', 'invisible', 'duration-200']) actions?.classList.toggle(name, !show);
+    actions?.classList.toggle('duration-500', show);
   };
 
-  // Se ejecuta al cargar la página normalmente
-  initBackToTop();
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 
-  // Y también se ejecuta si usas ViewTransitions de Astro
-  document.addEventListener('astro:after-swap', initBackToTop);
+  document.getElementById('back-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0 }); // suave o directo, según html { scroll-behavior }
+  });
 </script>

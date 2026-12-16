@@ -4,23 +4,22 @@
  * entirely while the file still holds TODOs. Safe to deploy at any time.
  */
 import { publishedCaseStudies } from '../config/case-studies';
-import { services } from '../config/services';
+import { useI18n } from '../i18n';
 
-const serviceTitle = (id: string | null) =>
-  id ? services.find((s) => s.id === id)?.title ?? null : null;
+const { t } = useI18n(Astro.currentLocale);
 ---
 {publishedCaseStudies.length > 0 && (
   <section id="work" class="py-24 px-4 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-3xl mb-16">
         <p class="text-sf-blue font-bold tracking-[0.3em] uppercase text-[10px] lg:text-xs mb-4 opacity-80">
-          Selected work
+          {t.work.kicker}
         </p>
         <h2 class="text-4xl md:text-5xl font-black text-sf-dark dark:text-white leading-[1.1] tracking-tight mb-6">
-          Problems, and what I <span class="text-sf-blue">decided</span>
+          {t.work.title[0]} <span class="text-sf-blue">{t.work.title[1]}</span>
         </h2>
         <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-          Clients are anonymised by sector. Details are shared only where I have permission to share them.
+          {t.work.intro}
         </p>
       </div>
 
@@ -29,7 +28,7 @@ const serviceTitle = (id: string | null) =>
           <article class="grid lg:grid-cols-[280px_1fr] gap-8 lg:gap-12 p-8 lg:p-10 bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700">
             <div class="space-y-4">
               <div>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Client</p>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t.work.client}</p>
                 <p class="text-sf-dark dark:text-white font-semibold">{study.client}</p>
                 <p class="text-sm text-gray-500 dark:text-gray-400">{study.sector}</p>
               </div>
@@ -47,27 +46,21 @@ const serviceTitle = (id: string | null) =>
                   </span>
                 ))}
               </div>
-
-              {serviceTitle(study.relatedService) && (
-                <a href={`#${study.relatedService}`} class="inline-block text-sm text-sf-blue font-bold hover:underline">
-                  Related: {serviceTitle(study.relatedService)}
-                </a>
-              )}
             </div>
 
             <div class="space-y-6">
               <h3 class="text-2xl font-bold text-sf-dark dark:text-white leading-tight">{study.title}</h3>
               <div>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">The problem</p>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">{t.work.problem}</p>
                 <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{study.challenge}</p>
               </div>
               <div>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">The decision</p>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">{t.work.decision}</p>
                 <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{study.approach}</p>
               </div>
               {!study.outcome.startsWith('TODO') && (
                 <div>
-                  <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">The outcome</p>
+                  <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">{t.work.outcome}</p>
                   <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{study.outcome}</p>
                 </div>
               )}

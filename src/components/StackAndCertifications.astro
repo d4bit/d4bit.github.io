@@ -1,6 +1,9 @@
 ---
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { certifications } from '../config/certifications';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
 
 type ThemeKey = 'cloud' | 'sfDev' | 'logic' | 'web';
 
@@ -23,7 +26,7 @@ const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
     { name: "Flows", logo: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg", theme: "sfDev" },
     { name: "SOQL", logo: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg", theme: "sfDev" },
     { name: "Copado", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm-tpuvrVWvqmVznvmAx0PisAKZWqZUvi6lA&s", theme: "sfDev" },
-    { name: "Integrations", logo: "https://www.vectorlogo.zone/logos/mulesoft/mulesoft-icon.svg", theme: "sfDev" },
+    { name: t.stack.integrations, logo: "https://www.vectorlogo.zone/logos/mulesoft/mulesoft-icon.svg", theme: "sfDev" },
     { name: "JavaScript", logo: "https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg", theme: "logic" },
     { name: "Node.js", logo: "https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg", theme: "logic" },
     { name: "Python", logo: "https://www.vectorlogo.zone/logos/python/python-icon.svg", theme: "logic" },
@@ -35,10 +38,10 @@ const techStack: { name: string; logo: string; theme: ThemeKey }[] = [
 ];
 
 const categories: { id: ThemeKey; label: string }[] = [
-    { id: "cloud", label: "Salesforce Core & Clouds" },
-    { id: "sfDev", label: "Development & DevOps" },
-    { id: "logic", label: "Backend & Logic" },
-    { id: "web", label: "Frontend & Web" }
+    { id: "cloud", label: t.stack.cloud },
+    { id: "sfDev", label: t.stack.sfDev },
+    { id: "logic", label: t.stack.logic },
+    { id: "web", label: t.stack.web }
 ];
 
 const groupedStack = categories.map(cat => ({
@@ -67,8 +70,8 @@ const groupedStack = categories.map(cat => ({
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 relative z-10">
         
         <div>
-            <h2 class="text-3xl font-bold mb-8 text-sf-dark dark:text-white flex items-center gap-3">
-                <span class="w-8 h-1 bg-sf-blue rounded-full"></span> Tech Stack
+            <h2 data-reveal="title" class="text-3xl font-bold mb-8 text-sf-dark dark:text-white flex items-center gap-3">
+                <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span> {t.stack.title}
             </h2>
             <div class="space-y-10 mb-20">
                 {groupedStack.map((group) => (
@@ -76,9 +79,9 @@ const groupedStack = categories.map(cat => ({
                         <h3 class="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-white font-bold mb-4 flex items-center gap-2">
                             {group.label}
                         </h3>
-                        <div class="flex flex-wrap gap-3">
-                            {group.items.map((tech) => (
-                                <span class={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl font-medium text-xs transition-all shadow-sm border hover:border-sf-blue hover:-translate-y-1 cursor-default backdrop-blur-md ${themeClasses[tech.theme]}`}>
+                        <div data-reveal="tags" class="flex flex-wrap gap-3">
+                            {group.items.map((tech, i) => (
+                                <span style={`--i:${i}`} class={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl font-medium text-xs transition-all shadow-sm border hover:border-sf-blue hover:-translate-y-1 cursor-default backdrop-blur-md ${themeClasses[tech.theme]}`}>
                                     <img src={tech.logo} alt={tech.name} class="w-4 h-4 object-contain flex-shrink-0" />
                                     {tech.name}
                                 </span>
@@ -89,22 +92,22 @@ const groupedStack = categories.map(cat => ({
             </div>
             
             <div class="flex justify-between items-center mb-8">
-                <h2 class="text-3xl font-bold text-sf-dark dark:text-white flex items-center gap-3">
-                    <span class="w-8 h-1 bg-sf-blue rounded-full"></span> Certifications (13)
+                <h2 data-reveal="title" class="text-3xl font-bold text-sf-dark dark:text-white flex items-center gap-3">
+                    <span class="rule w-8 h-1 bg-sf-blue rounded-full"></span> {t.certifications.title} ({certifications.length})
                 </h2>
-                <button id="toggle-certs" class="group text-xs font-bold uppercase tracking-widest text-sf-blue dark:text-sf-light flex items-center gap-2 outline-none cursor-pointer">
-                    <span id="btn-text">View all</span>
+                <button id="toggle-certs" type="button" aria-expanded="false" aria-controls="cert-full-list" class="group text-xs font-bold uppercase tracking-widest text-sf-blue dark:text-sf-light flex items-center gap-2 outline-none cursor-pointer">
+                    <span id="btn-text" data-open={t.certifications.open} data-close={t.certifications.close}>{t.certifications.open}</span>
                     <svg id="btn-icon" class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
             </div>
 
-            <div class="mb-16">
-                <div id="cert-scroll-container" class="bg-gray-50/50 dark:bg-gray-800 backdrop-blur-lg p-6 rounded-3xl h-[400px] overflow-hidden relative border border-gray-100 dark:border-gray-600 shadow-inner block">
+            <div id="cert-panel" class="mb-16">
+                <div id="cert-scroll-container" class="bg-gray-50/50 dark:bg-gray-800 backdrop-blur-lg p-6 rounded-3xl h-[400px] overflow-hidden relative border border-gray-100 dark:border-gray-600 shadow-inner block" data-loop>
                     <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-gray-50 dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
                     
-                    <div class="animate-vertical-scroll space-y-4 py-2">
+                    <div data-belt class="animate-vertical-scroll space-y-4 py-2">
                         {[...certifications, ...certifications].map((cert) => (
                             <a href={cert.url} target="_blank" rel="noopener noreferrer" 
                                class="block bg-white dark:bg-gray-700/50 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-600 hover:border-sf-blue hover:scale-[1.02] transition-all duration-300 relative z-20">
@@ -121,7 +124,7 @@ const groupedStack = categories.map(cat => ({
                     <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gray-50 dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
                 </div>
 
-                <div id="cert-full-list" class="hidden space-y-4 animate-fade-in-up">
+                <div id="cert-full-list" class="hidden space-y-4">
                     {certifications.map((cert) => (
                         <a href={cert.url} target="_blank" rel="noopener noreferrer" 
                            class="block bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-600 hover:border-sf-blue transition-all">
@@ -142,52 +145,60 @@ const groupedStack = categories.map(cat => ({
 </section>
 
 <script>
-    const btn = document.getElementById('toggle-certs');
-    const scrollContainer = document.getElementById('cert-scroll-container');
-    const fullList = document.getElementById('cert-full-list');
-    const btnText = document.getElementById('btn-text');
-    const btnIcon = document.getElementById('btn-icon');
+    const btn = document.getElementById('toggle-certs')!;
+    const panel = document.getElementById('cert-panel')!;
+    const belt = document.getElementById('cert-scroll-container')!;
+    const list = document.getElementById('cert-full-list')!;
+    const label = document.getElementById('btn-text')!;
+    const icon = document.getElementById('btn-icon')!;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
-    btn?.addEventListener('click', () => {
-        const isScrolling = !scrollContainer?.classList.contains('hidden');
-        if (isScrolling) {
-            scrollContainer?.classList.replace('block', 'hidden');
-            fullList?.classList.replace('hidden', 'block');
-            btnText!.textContent = 'Close';
-            btnIcon?.classList.add('rotate-180');
+    btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        const from = panel.offsetHeight; // a media animación, la altura que se ve
+        panel.getAnimations().forEach((animation) => animation.cancel());
+
+        belt.classList.toggle('hidden', open);
+        belt.classList.toggle('block', !open);
+        list.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? label.dataset.close! : label.dataset.open!;
+        icon.classList.toggle('rotate-180', open);
+        if (calm.matches) return;
+
+        // El panel crece o encoge hasta su nueva altura, y lo de abajo lo acompaña.
+        panel.animate(
+            [{ height: `${from}px`, overflow: 'clip' }, { height: `${panel.offsetHeight}px`, overflow: 'clip' }],
+            { duration: open ? 600 : 400, easing },
+        );
+        if (open) {
+            [...list.children].forEach((item, i) =>
+                item.animate([{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], {
+                    duration: 400,
+                    delay: Math.min(i, 7) * 40,
+                    easing,
+                    fill: 'backwards',
+                }),
+            );
         } else {
-            scrollContainer?.classList.replace('hidden', 'block');
-            fullList?.classList.replace('block', 'hidden');
-            btnText!.textContent = 'View all';
-            btnIcon?.classList.remove('rotate-180');
+            belt.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
         }
     });
 </script>
 
 <style>
     .animate-vertical-scroll {
-        animation: scroll-vertical 30s linear infinite;
-    }
-    .animate-vertical-scroll:hover {
-        animation-play-state: paused;
+        animation: scroll-vertical 40s linear infinite;
     }
     @keyframes scroll-vertical {
         0% { transform: translateY(0); }
         100% { transform: translateY(-50%); }
     }
-    .animate-fade-in-up {
-        animation: fadeInUp 0.4s ease-out forwards;
-    }
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes grid-flow {
-        0% { background-position: 0 0; }
-        100% { background-position: 32px 32px; }
-    }
 
-    .animate-grid {
-        animation: grid-flow 2s linear infinite;
+    /* Sin movimiento, la lista se recorre a mano. */
+    @media (prefers-reduced-motion: reduce) {
+        .animate-vertical-scroll { animation: none; }
+        #cert-scroll-container { overflow-y: auto; }
     }
 </style>

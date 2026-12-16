@@ -1,27 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSection from '../components/HeroSection.astro';
-import ClientMarquee from '../components/ClientMarquee.astro';
-import Services from '../components/Services.astro';
-import CaseStudies from '../components/CaseStudies.astro';
-import StackAndCertifications from '../components/StackAndCertifications.astro';
-import Projects from '../components/Projects.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { site } from '../config/site';
+import Home from '../views/Home.astro';
 ---
-<BaseLayout
-  title={`${site.person.name} — Salesforce Architecture Reviews`}
-  path="/"
->
-  {/*
-    Order matters. The offer sits above the CV: a visitor decides whether you
-    solve their problem before they care where you have worked.
-  */}
-  <HeroSection />
-  <ClientMarquee />
-  <Services />
-  <CaseStudies />
-  <StackAndCertifications />
-  <Projects />
-  <ContactForm />
-</BaseLayout>
+<Home />

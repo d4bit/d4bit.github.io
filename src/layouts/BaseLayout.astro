@@ -8,30 +8,34 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
-import { site, positioning, analytics } from '../config/site';
+import { site, analytics } from '../config/site';
+import { useI18n, localePath } from '../i18n';
 import { certifications } from '../config/certifications';
 import logoImg from '../assets/logo.png';
 
 interface Props {
   title: string;
   description?: string;
-  /** Page path for canonical + og:url, e.g. "/" or "/blog". */
+  /** Page path without the language prefix, e.g. "/" or "/blog". */
   path?: string;
   /** Set false on pages that should stay out of the index. */
   indexable?: boolean;
   mainClass?: string;
 }
 
+const { lang, t, href } = useI18n(Astro.currentLocale);
+
 const {
   title,
-  description = positioning.metaDescription,
+  description = t.metaDescription,
   path = '/',
   indexable = true,
   mainClass = 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 transition-colors',
 } = Astro.props;
 
-const canonical = new URL(path, site.url).href;
-const ogImage = new URL('/og.png', site.url).href;
+const canonical = new URL(href(path), site.url).href;
+const alternates = (['en', 'es'] as const).map((code) => ({ code, url: new URL(localePath(path, code), site.url).href }));
+const ogImage = new URL(t.socialCard, site.url).href;
 
 /**
  * Person schema. This is what lets a search engine understand that "David
@@ -44,7 +48,7 @@ const personSchema = {
   name: site.person.name,
   alternateName: site.person.legalName,
   url: site.url,
-  image: new URL('/og.png', site.url).href,
+  image: new URL('/social-card.jpg', site.url).href,
   jobTitle: site.person.role,
   email: `mailto:${site.person.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'ES' },
@@ -69,26 +73,17 @@ const personSchema = {
     recognizedBy: { '@type': 'Organization', name: 'Salesforce' },
   })),
 };
-
-const professionalServiceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: `${site.person.name} — Salesforce Architecture Reviews`,
-  description: positioning.metaDescription,
-  url: site.url,
-  areaServed: [{ '@type': 'Country', name: 'Spain' }, { '@type': 'Place', name: 'Europe' }],
-  provider: { '@type': 'Person', name: site.person.name, url: site.url },
-  knowsAbout: 'Salesforce',
-};
 ---
 <!DOCTYPE html>
-<html lang={site.locale} class="scroll-smooth">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates.map(({ code, url }) => <link rel="alternate" hreflang={code} href={url} />)}
+  <link rel="alternate" hreflang="x-default" href={alternates[0].url} />
   {!indexable && <meta name="robots" content="noindex, follow" />}
   <meta name="author" content={site.person.name} />
   <meta name="theme-color" content="#032d60" />
@@ -102,10 +97,11 @@ const professionalServiceSchema = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={`${site.person.name} — ${site.person.role}`} />
-  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale" content={t.ogLocale} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -116,7 +112,6 @@ const professionalServiceSchema = {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
-  <script type="application/ld+json" set:html={JSON.stringify(professionalServiceSchema)} is:inline />
 
   {analytics.cloudflareToken && (
     <script
@@ -144,9 +139,9 @@ const professionalServiceSchema = {
     href="#main-content"
     class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-sf-dark focus:text-white focus:rounded-lg"
   >
-    Skip to content
+    {t.skip}
   </a>
-  <Header />
+  <Header path={path} />
   <main class={mainClass} id="main-content">
     <BackToTop />
     <slot />
@@ -154,6 +149,8 @@ const professionalServiceSchema = {
   <Footer />
 
   <script>
+    import '../scripts/motion';
+
     const toggleButton = document.getElementById('theme-toggle');
     toggleButton?.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');

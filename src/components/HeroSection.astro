@@ -1,22 +1,17 @@
 ---
-/**
- * Hero. Leads with the offer, not the job title — a visitor who lands here
- * should know within one sentence what they can buy and from whom.
- *
- * Changes from the previous version:
- *  - The background no longer hotlinks a stranger's GitHub Pages asset; it is
- *    a CSS grid, so nothing external can break it.
- *  - "+4 years" was replaced by the three architect certifications: the claim
- *    that actually supports charging for architecture reviews.
- *  - The ImpulsaForce link pointed at this same page. It now goes to the blog.
- */
-import profileImg from '../assets/avatar.jpg';
-import cvFile from '../assets/cv.pdf';
-import { site, positioning, contact } from '../config/site';
-import { architectCertifications } from '../config/certifications';
+/** Portada: presentación a la izquierda; foto, mascotas y datos a la derecha. */
+import { Image } from 'astro:assets';
+import profileImg from '../assets/portrait.jpg';
+import bear from '../assets/mascots/bear.webp';
+import astronaut from '../assets/mascots/astro.webp';
+import foxAndFriend from '../assets/mascots/fox-and-friend.webp';
+import { useI18n } from '../i18n';
+
+const { t, cv, href } = useI18n(Astro.currentLocale);
 ---
 <section
   id="home"
+  data-loop
   class="pt-24 lg:pt-0 min-h-screen flex items-center pb-12 relative overflow-hidden transition-colors duration-500 bg-white dark:bg-[#0a0a0a]"
 >
   <div class="absolute inset-0 z-0 pointer-events-none hero-grid" aria-hidden="true"></div>
@@ -24,102 +19,89 @@ import { architectCertifications } from '../config/certifications';
 
   <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10">
 
-    <div class="space-y-6 lg:space-y-8 animate-fade-in-up order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div class="space-y-6 lg:space-y-8 z-10 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">            
+            <div class="space-y-2">
+                <p class="line text-sf-blue font-bold tracking-[0.3em] uppercase text-[10px] lg:text-xs mb-4 opacity-80">{t.hero.kicker}</p>
+                <h1 class="flex flex-col">
+                    <span style="--i:1" class="line text-4xl lg:text-6xl font-black text-sf-dark dark:text-white tracking-tight leading-none transition-colors inline-flex items-center gap-3 justify-center lg:justify-start">
+                        David Román
+                    </span>
+                    <span style="--i:2" class="line mt-3 lg:mt-4 text-lg lg:text-2xl text-sf-blue dark:text-sf-light uppercase">
+                       Salesforce Architect
+                    </span>
+                </h1>
+            </div>
 
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-widest">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        Available for reviews
-      </div>
+            <div class="max-w-lg space-y-4 lg:space-y-6">
+                <p style="--i:3" class="line text-base lg:text-lg text-gray-600 dark:text-white/70 leading-relaxed border-l-0 lg:border-l-4 border-sf-blue pl-0 lg:pl-4 transition-colors">
+                    {t.hero.intro}
+                </p>
+                
+                <p style="--i:4" class="line text-sm lg:text-md text-gray-500 dark:text-white/60 italic pl-0 lg:pl-4">
+                    🚀 {t.hero.founder[0]} <a href={href('/blog')} class="text-sf-blue font-bold hover:underline">Impulsaforce</a>{t.hero.founder[1]}
+                </p>
+            </div>
 
-      <div class="space-y-4">
-        <h1 class="text-3xl lg:text-5xl font-black text-sf-dark dark:text-white tracking-tight leading-[1.1]">
-          {positioning.headline}
-        </h1>
-        <p class="text-lg lg:text-xl text-gray-600 dark:text-white/70 leading-relaxed max-w-xl">
-          {positioning.subheadline}
-        </p>
-      </div>
+            <div style="--i:5" class="line flex flex-wrap gap-4 pt-2 justify-center lg:justify-start">
+                <a href={cv} 
+                    download={t.cvFile} class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-dark text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg transition-all transform hover:-translate-y-1 text-sm lg:text-base">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g></svg>
+                    {t.downloadCv}
+                </a>
 
-      <div class="max-w-xl space-y-3 pt-2">
-        <p class="text-base text-gray-700 dark:text-white/80 leading-relaxed border-l-0 lg:border-l-4 border-sf-blue pl-0 lg:pl-4">
-          I am <strong class="text-sf-dark dark:text-white font-bold">{site.person.name}</strong>, a
-          Salesforce architect with 13 certifications — including
-          {architectCertifications.map((cert, index) => (
-            <>
-              {index > 0 && (index === architectCertifications.length - 1 ? ' and ' : ', ')}
-              <span class="text-sf-blue font-semibold">{cert.title.replace(' Architect', '')}</span>
-            </>
-          ))} Architect — and four years building Salesforce for enterprise clients
-          across energy, aviation, banking, retail and real estate.
-        </p>
+                <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-blue text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg hover:shadow-sf-blue/30 transition-all transform hover:-translate-y-1 text-sm lg:text-base">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    {t.hero.contact}
+                </a>
+            </div>
+        </div>
 
-        <p class="text-sm text-gray-500 dark:text-white/60 pl-0 lg:pl-4">
-          Founder of <a href="/blog" class="text-sf-blue font-bold hover:underline">{site.community.name}</a>,
-          {' '}{site.community.tagline.charAt(0).toLowerCase() + site.community.tagline.slice(1)}
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-4 pt-2 justify-center lg:justify-start">
-        <a
-          href={contact.bookingUrl ?? '#services'}
-          class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-blue text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg hover:shadow-sf-blue/30 transition-all transform hover:-translate-y-1 text-sm lg:text-base"
-        >
-          {contact.bookingUrl ? 'Book a 30-minute call' : 'See the four reviews'}
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <a
-          href="#contact"
-          class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 bg-sf-dark text-white rounded-xl font-semibold hover:opacity-90 hover:shadow-lg transition-all transform hover:-translate-y-1 text-sm lg:text-base"
-        >
-          Describe your problem
-        </a>
-
-        <a
-          href={cvFile}
-          download="David_Roman_CV.pdf"
-          class="inline-flex items-center gap-2 px-6 py-3 lg:px-8 lg:py-3.5 border-2 border-gray-200 dark:border-gray-700 text-sf-dark dark:text-white rounded-xl font-semibold hover:border-sf-blue transition-all text-sm lg:text-base"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          CV
-        </a>
-      </div>
-    </div>
-
-    <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in-delayed">
+    <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
       <div class="relative w-[240px] sm:w-[300px] md:w-[400px] lg:w-[430px] aspect-[4/5]">
 
-        <img
-          src={profileImg.src}
-          alt={`${site.person.name}, Salesforce architect`}
-          width="430"
-          height="537"
-          class="w-full h-full object-cover rounded-[2rem] lg:rounded-[2.5rem] shadow-2xl relative z-10 ring-1 ring-black/5 dark:ring-white/10"
+        <Image
+          src={profileImg}
+          alt={t.hero.photoAlt}
+          widths={[480, 860, 1122]}
+          sizes="(min-width: 1024px) 430px, (min-width: 768px) 400px, 300px"
+          loading="eager"
+          fetchpriority="high"
+          class="portrait w-full h-full object-cover rounded-[2rem] lg:rounded-[2.5rem] shadow-2xl relative z-10 ring-1 ring-black/5 dark:ring-white/10"
         />
 
-        <div class="absolute -top-4 -left-6 lg:-top-6 lg:-left-10 z-20 bg-white/95 dark:bg-gray-800 backdrop-blur-md p-3 lg:p-4 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700 animate-float-slow">
-          <p class="text-2xl lg:text-3xl font-black leading-none text-sf-blue">3</p>
+        {/* Mascotas de Salesforce, de pie sobre el borde inferior de la foto. */}
+        <div class="absolute inset-x-0 -bottom-[4%] h-0 z-20 mascots" aria-hidden="true">
+          <span data-reveal="mascot" class="mascot bear absolute bottom-0 -left-[5%] w-[29%]" style="--n:0">
+            <Image src={bear} alt="" widths={[240, 404]} sizes="125px" loading="eager" class="w-full h-auto" />
+          </span>
+          <span data-reveal="mascot" class="mascot fox absolute bottom-0 -right-[4%] w-[47%]" style="--n:2">
+            <Image src={foxAndFriend} alt="" widths={[400, 667]} sizes="205px" loading="eager" class="w-full h-auto" />
+          </span>
+          <span data-reveal="mascot" class="mascot astro absolute -bottom-2 left-[26%] w-[22%]" style="--n:1">
+            <Image src={astronaut} alt="" widths={[200, 311]} sizes="95px" loading="eager" class="w-full h-auto" />
+          </span>
+        </div>
+
+        <div style="--n:0" data-reveal="chip" class="chip absolute -top-4 -left-6 lg:-top-6 lg:-left-10 z-20 bg-white/95 dark:bg-gray-800 p-3 lg:p-4 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700">
+          <p data-count class="text-2xl lg:text-3xl font-black leading-none text-sf-blue tabular-nums">+5</p>
           <p class="text-[8px] lg:text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase mt-1 tracking-tight leading-tight">
-            Architect<br />certifications
+            {t.hero.years[0]}<br />{t.hero.years[1]}
           </p>
         </div>
 
-        <div class="absolute -bottom-6 -right-2 lg:-bottom-8 lg:-right-6 z-30 bg-gray-900 dark:bg-sf-blue text-white p-3 lg:p-5 rounded-xl lg:rounded-2xl shadow-2xl animate-float-medium">
-          <p class="text-2xl lg:text-4xl font-bold text-sf-blue dark:text-white mb-1">13</p>
-          <p class="text-[9px] lg:text-xs font-medium text-blue-100 leading-tight uppercase tracking-wider">Salesforce certs</p>
+        <div style="--n:1" data-reveal="chip" class="chip absolute -top-6 -right-11 lg:top-8 lg:-right-12 z-30 bg-gray-900 dark:bg-sf-blue text-white p-3 lg:p-5 rounded-xl lg:rounded-2xl shadow-2xl">
+          <p data-count class="text-2xl lg:text-4xl font-bold text-sf-blue dark:text-white mb-1 tabular-nums">13</p>
+          <p class="text-[9px] lg:text-xs font-medium text-blue-100 leading-tight uppercase tracking-wider">{t.hero.certs}</p>
         </div>
 
-        <div class="absolute top-1/2 -right-4 lg:-right-10 z-20 bg-white dark:bg-gray-800 p-2 lg:p-4 rounded-xl shadow-xl animate-float-medium border border-gray-100 dark:border-gray-700 rotate-3">
+        <div style="--n:3" data-reveal="chip" class="chip absolute top-[37%] -right-6 lg:top-[40%] lg:-right-10 z-20 bg-white dark:bg-gray-800 p-2 lg:p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 rotate-3">
           <div class="text-center">
-            <p class="text-lg lg:text-2xl font-bold text-sf-blue dark:text-sf-light">+30</p>
-            <p class="text-[8px] lg:text-[10px] text-gray-400 dark:text-gray-300 uppercase font-bold tracking-wider">Projects</p>
+            <p data-count class="text-lg lg:text-2xl font-bold text-sf-blue dark:text-sf-light tabular-nums">+30</p>
+            <p class="text-[8px] lg:text-[10px] text-gray-400 dark:text-gray-300 uppercase font-bold tracking-wider">{t.hero.projects}</p>
           </div>
         </div>
 
-        <div class="absolute bottom-8 -left-8 lg:bottom-12 lg:-left-12 z-30 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md p-2 lg:p-3 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700 animate-float-slow flex items-center gap-2 lg:gap-3">
+        <div style="--n:2" data-reveal="chip" class="chip absolute top-[40%] -left-12 lg:top-[38%] lg:-left-16 z-30 bg-white/95 dark:bg-gray-800/95 p-2 lg:p-3 rounded-xl lg:rounded-2xl shadow-xl border border-white/50 dark:border-gray-700 flex items-center gap-2 lg:gap-3">
           <img
             src="https://res.cloudinary.com/trailhead/image/upload/public-trailhead/assets/images/ranks/all-star-ranger.png"
             alt=""
@@ -139,6 +121,8 @@ import { architectCertifications } from '../config/certifications';
 </section>
 
 <style>
+  .mascots img { filter: drop-shadow(0 6px 8px rgb(3 20 45 / 0.35)); }
+
   /* Self-contained grid, replacing the third-party background image. */
   .hero-grid {
     background-image:
@@ -153,28 +137,57 @@ import { architectCertifications } from '../config/certifications';
       linear-gradient(to bottom, rgba(27, 150, 255, 0.1) 1px, transparent 1px);
   }
 
-  @keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes float-medium { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  /*
+   * Entrada, ~1,6 s: se levanta la foto, saltan las mascotas una a una y
+   * aparecen los datos. Después solo queda un movimiento leve.
+   */
+  .mascot img { transform-origin: 50% 100%; }
 
-  .animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
-  .animate-float-medium { animation: float-medium 4s ease-in-out infinite; }
-  .animate-fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  .animate-fade-in-delayed { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .line { animation: line-in 0.7s var(--ease-out) calc(var(--i, 0) * 70ms) backwards; }
+    .portrait { animation: raise 1s var(--ease-out) 0.1s backwards; }
+    .mascot { animation: leap 0.75s calc(0.6s + var(--n) * 0.15s) backwards; }
+    .chip {
+      animation:
+        chip-in 0.5s var(--ease-out) calc(1s + var(--n) * 0.1s) backwards,
+        drift 7s ease-in-out calc(var(--n) * -1.9s) infinite alternate;
+    }
 
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
+    /* Al volver a la portada: otra vez, pero sin esperas. */
+    .mascot[data-state='armed'], .chip[data-state='armed'] { animation: none; opacity: 0; }
+    .mascot[data-state='in'] { animation-delay: calc(var(--order) * 0.12s); }
+    .chip[data-state='in'] { animation-delay: calc(var(--order) * 0.09s), calc(var(--n) * -1.9s); }
+
+    .bear img { animation: breathe 4.2s ease-in-out 2.5s infinite; }
+    .astro img { animation: skip 8s 4s infinite; }
+    .fox img { animation: sway 5s ease-in-out 2.5s infinite; }
   }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-float-slow,
-    .animate-float-medium,
-    .animate-fade-in-up,
-    .animate-fade-in-delayed {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
+    .chip, .mascot { animation: appear 0.4s ease-out backwards; }
   }
+
+  @keyframes line-in { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes raise {
+    from { clip-path: inset(100% 0 0 0 round 2rem); }
+    to { clip-path: inset(-60px -60px -90px -60px round 2rem); }
+  }
+  @keyframes leap {
+    0% { opacity: 0; transform: translateY(45%) scale(0.9); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    25% { opacity: 1; }
+    55% { transform: translateY(-16%) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+    80% { transform: translateY(1%) scale(1.04, 0.95); animation-timing-function: ease-out; }
+    100% { transform: none; }
+  }
+  @keyframes chip-in { from { opacity: 0; scale: 0.8; } }
+  @keyframes drift { from { translate: 0 -3px; } to { translate: 0 4px; } }
+  @keyframes breathe { 50% { transform: scale(1.012, 0.985); } }
+  @keyframes sway { 50% { transform: rotate(-1.4deg); } }
+  @keyframes skip {
+    0%, 7%, 100% { transform: none; }
+    1.5% { transform: scale(1.04, 0.95); }
+    4% { transform: translateY(-10%); }
+    6% { transform: scale(1.03, 0.97); }
+  }
+  @keyframes appear { from { opacity: 0; } }
 </style>

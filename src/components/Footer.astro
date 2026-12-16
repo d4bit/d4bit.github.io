@@ -2,13 +2,15 @@
 import SocialIcons from '../components/SocialIcons.astro';
 import logoImg from '../assets/logo.png';
 import { site } from '../config/site';
-import { services } from '../config/services';
+import { useI18n } from '../i18n';
+
+const { t, href } = useI18n(Astro.currentLocale);
 ---
 <div id="app-footer">
   <footer class="bg-gray-900 text-white py-14 border-t border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 items-start">
 
         <div class="md:col-span-2 flex flex-col items-center md:items-start space-y-4">
           <div class="flex items-center gap-3">
@@ -16,35 +18,21 @@ import { services } from '../config/services';
             <span class="font-bold text-xl tracking-tight">David Román</span>
           </div>
           <p class="text-sm text-gray-400 text-center md:text-left max-w-sm leading-relaxed">
-            Fixed-scope Salesforce architecture, integration and security reviews for teams in
-            Spain and Europe.
+            {t.footer.about}
           </p>
           <a href={`mailto:${site.person.email}`} class="text-sm text-gray-300 hover:text-sf-blue transition-colors">
             {site.person.email}
           </a>
         </div>
 
-        <div class="text-center md:text-left">
-          <h2 class="text-sm font-bold mb-4 text-sf-blue uppercase tracking-wider">Reviews</h2>
-          <ul class="space-y-2">
-            {services.map((service) => (
-              <li>
-                <a href={`/#${service.id}`} class="text-sm text-gray-300 hover:text-sf-blue transition-colors duration-300">
-                  {service.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         <div class="text-center md:text-left space-y-6">
           <div>
-            <h2 class="text-sm font-bold mb-4 text-sf-blue uppercase tracking-wider">Elsewhere</h2>
+            <h2 class="text-sm font-bold mb-4 text-sf-blue uppercase tracking-wider">{t.footer.elsewhere}</h2>
             <ul class="space-y-2">
-              <li><a href="/blog" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">{site.community.name} blog</a></li>
+              <li><a href={href('/blog')} class="text-sm text-gray-300 hover:text-sf-blue transition-colors">{t.footer.blog}</a></li>
               <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">LinkedIn</a></li>
               <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">GitHub</a></li>
-              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">Trailblazer profile</a></li>
+              <li><a href={site.social.trailblazer} target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-sf-blue transition-colors">{t.footer.trailblazer}</a></li>
             </ul>
           </div>
           <div class="flex justify-center md:justify-start">
@@ -58,7 +46,7 @@ import { services } from '../config/services';
           &copy; {new Date().getFullYear()} {site.person.legalName}.
         </p>
         <p class="text-sm text-gray-500">
-          {site.community.name} is a community project, not a company.
+          {t.footer.community}
         </p>
       </div>
     </div>

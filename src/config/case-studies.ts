@@ -35,8 +35,6 @@ export interface CaseStudy {
   /** Optional headline metric, e.g. "Deploy time: 4h → 20min". */
   metric: string | null;
   stack: string[];
-  /** Which service this demonstrates — links proof to offer. */
-  relatedService: string | null;
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -54,7 +52,6 @@ export const caseStudies: CaseStudy[] = [
       'TODO: what changed afterwards. Only claims you can defend in a sales call.',
     metric: null,
     stack: ['Apex', 'Platform Events', 'REST API'],
-    relatedService: 'integration-design-review',
   },
   {
     id: 'sharing-model-redesign',
@@ -67,7 +64,6 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'TODO',
     metric: null,
     stack: ['Sharing Rules', 'Apex Sharing', 'Permission Sets'],
-    relatedService: 'sharing-visibility-audit',
   },
   {
     id: 'agentforce-delivery',
@@ -80,7 +76,6 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'TODO',
     metric: null,
     stack: ['Agentforce', 'Data Cloud', 'Apex'],
-    relatedService: 'agentforce-readiness',
   },
 ];
 

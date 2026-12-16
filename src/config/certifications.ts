@@ -2,8 +2,7 @@
  * Salesforce credentials. Shared between the certifications gallery and the
  * JSON-LD in BaseLayout, so the structured data can never drift from the page.
  *
- * `tier: 'architect'` marks the credentials that justify the positioning —
- * these are the ones a buyer of architecture reviews is looking for.
+ * `tier: 'architect'` marks the architect-level credentials.
  */
 
 export interface Certification {

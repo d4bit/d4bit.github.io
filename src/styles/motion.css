@@ -1,0 +1,97 @@
+/*
+ * Movimiento. Un momento protagonista, la entrada de la portada; el resto
+ * explica algo (por dónde va la historia, qué se ha abierto) o responde.
+ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bucles parados fuera de pantalla (motion.ts pone data-paused). */
+[data-loop][data-paused],
+[data-loop][data-paused] * {
+  animation-play-state: paused !important;
+}
+
+/* Línea que une los trabajos. */
+.job-line { background: rgba(var(--sf-blue-rgb), 0.35); }
+
+/* Icono de descarga: la flecha baja hacia la bandeja. */
+.dl-arrow { transition: transform 0.3s var(--ease-out); }
+a:hover > svg > .dl-arrow,
+a:focus-visible > svg > .dl-arrow { transform: translateY(3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Entre portada y blog: fundido, con la cabecera quieta. */
+  @view-transition { navigation: auto; }
+  #app-header { view-transition-name: site-header; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.28s; }
+
+  /* Títulos: se traza la raya. */
+  [data-reveal='title'] .rule { transform-origin: left; }
+  [data-reveal='title'][data-state='armed'] .rule { transform: scaleX(0); }
+  [data-reveal='title'][data-state='in'] .rule { animation: draw-x 0.7s var(--ease-out) backwards; }
+
+  /* Tecnologías: cada etiqueta cae en su sitio. */
+  [data-reveal='tags'][data-state='armed'] > * { opacity: 0; }
+  [data-reveal='tags'][data-state='in'] > * {
+    animation: tag-in 0.45s var(--ease-out) backwards;
+    animation-delay: calc(var(--order, 0) * 90ms + var(--i, 0) * 35ms);
+  }
+
+  /* Experiencia: se enciende el punto, baja la línea, enciende el siguiente. */
+  [data-reveal='job'] { --at: calc(var(--order, 0) * 240ms); }
+  [data-reveal='job'] .job-line { transform-origin: top; }
+  [data-reveal='job'][data-from='above'] .job-line { transform-origin: bottom; }
+  [data-reveal='job'][data-state='armed'] .job-line { transform: scaleY(0); }
+  [data-reveal='job'][data-state='armed'] .job-dot { transform: scale(0.4); opacity: 0; }
+  [data-reveal='job'][data-state='armed'] .job-body { opacity: 0; }
+  [data-reveal='job'][data-state='in'] .job-dot { animation: dot-in 0.45s var(--ease-out) var(--at) backwards; }
+  [data-reveal='job'][data-state='in'] .job-body { animation: from-line 0.6s var(--ease-out) calc(var(--at) + 60ms) backwards; }
+  [data-reveal='job'][data-state='in'] .job-line { animation: draw-y 0.5s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--at) + 120ms) backwards; }
+
+  /* El trabajo actual late: es el único que sigue en marcha. */
+  .job-now::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--sf-blue);
+    z-index: -1;
+    animation: now 2.8s ease-out infinite;
+  }
+
+  /* Proyectos: se descubre la imagen, en el sentido en que te mueves. */
+  [data-reveal='card'][data-state='armed'] { opacity: 0; }
+  [data-reveal='card'][data-state='in'] {
+    animation: card-in 0.7s var(--ease-out) calc(var(--order, 0) * 110ms) backwards;
+  }
+  [data-reveal='card'][data-state='in'] .card-media {
+    animation: unveil 0.9s var(--ease-out) calc(var(--order, 0) * 110ms + 80ms) backwards;
+  }
+
+  [data-reveal='card'][data-state='in'][data-from='above'] .card-media { animation-name: unveil-up; }
+
+  /* Contacto: se dibuja la ola del pie. */
+  [data-reveal='wave'] .wave-line { stroke-dasharray: 1; }
+  [data-reveal='wave'][data-state='armed'] .wave-line { stroke-dashoffset: 1; }
+  [data-reveal='wave'][data-state='in'] .wave-line { animation: draw-path 1.4s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+}
+
+@media print {
+  [data-state='armed'],
+  [data-state='armed'] * { opacity: 1 !important; transform: none !important; }
+}
+
+@keyframes draw-x { from { transform: scaleX(0); } }
+@keyframes draw-y { from { transform: scaleY(0); } }
+@keyframes draw-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tag-in { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * -8px)) scale(0.94); } }
+@keyframes dot-in { from { opacity: 0; transform: scale(0.4); } }
+@keyframes from-line { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 28px)); } }
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes unveil-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes now { 0% { transform: scale(1); opacity: 0.45; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
