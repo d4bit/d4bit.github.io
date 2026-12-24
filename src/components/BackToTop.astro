@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import CvButton from './CvButton.astro';
+import astronaut from '../assets/mascots/astro.webp';
 import { useI18n } from '../i18n';
 
 const { t } = useI18n(Astro.currentLocale);
@@ -23,6 +25,62 @@ const { t } = useI18n(Astro.currentLocale);
   </button>
 </div>
 
+<span id="buddy" class="buddy" aria-hidden="true">
+  <span class="buddy-body">
+    <Image src={astronaut} alt="" widths={[104, 156]} sizes="52px" class="w-full h-auto" />
+  </span>
+</span>
+
+<style>
+  .buddy {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 55;
+    width: 52px;
+    pointer-events: none;
+    visibility: hidden;
+    transform-origin: 0 0;
+    will-change: transform;
+    filter: drop-shadow(0 6px 6px rgb(3 45 96 / 0.25));
+  }
+
+  .buddy-body {
+    display: block;
+    transform-origin: 50% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .buddy.perched .buddy-body {
+      animation:
+        land 0.55s cubic-bezier(0.3, 1.6, 0.5, 1),
+        float 2.8s ease-in-out 0.55s infinite;
+    }
+
+    .buddy.perched.cheer .buddy-body {
+      animation: hop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+  }
+
+  @keyframes land {
+    0% { transform: translateY(-10px) scale(1, 1); }
+    35% { transform: translateY(0) scale(1.14, 0.84); }
+    65% { transform: translateY(-3px) scale(0.95, 1.06); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+
+  @keyframes float {
+    25% { transform: translateY(-3px) rotate(-4deg); }
+    75% { transform: translateY(-1px) rotate(4deg); }
+  }
+
+  @keyframes hop {
+    30% { transform: translateY(-16px) rotate(-10deg) scale(1.05); }
+    55% { transform: translateY(0) scale(1.1, 0.88); }
+    75% { transform: translateY(-4px) rotate(6deg); }
+  }
+</style>
+
 <script>
   const actions = document.getElementById('floating-actions');
 
@@ -34,6 +92,77 @@ const { t } = useI18n(Astro.currentLocale);
 
   window.addEventListener('scroll', update, { passive: true });
   update();
+
+  const home = document.querySelector<HTMLElement>('[data-buddy-home]');
+  const buddy = document.getElementById('buddy');
+  const cv = actions?.querySelector<HTMLElement>('a');
+
+  if (home && buddy && cv && actions) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flight = 950;
+    let at = window.scrollY > 300 ? 1 : 0;
+    let goal = at;
+    let last = 0;
+    let running = false;
+
+    const place = () => {
+      const e = at < 0.5 ? 4 * at ** 3 : 1 - (-2 * at + 2) ** 3 / 2;
+      const from = home.getBoundingClientRect();
+      const size = buddy.offsetWidth;
+      const toX = document.documentElement.clientWidth - 32 - actions.offsetWidth + cv.offsetLeft + 6;
+      const toY = window.innerHeight - 32 - actions.offsetHeight - buddy.offsetHeight + 8;
+      const start = from.width / size;
+      const x = from.left + (toX - from.left) * e;
+      const y = from.top + (toY - from.top) * e - Math.sin(Math.PI * e) * 140;
+      const scale = start + (1 - start) * e;
+      const spin = Math.sin(Math.PI * e) * (goal ? -22 : 22);
+      buddy.style.transform = `translate(${x}px, ${y}px) rotate(${spin}deg) scale(${scale})`;
+      buddy.style.visibility = at > 0 ? 'visible' : 'hidden';
+      home.style.visibility = at > 0 ? 'hidden' : '';
+      buddy.classList.toggle('perched', at === 1);
+    };
+
+    const step = (now: number) => {
+      const dt = last ? now - last : 16;
+      last = now;
+      at = goal > at ? Math.min(at + dt / flight, 1) : Math.max(at - dt / flight, 0);
+      place();
+      if (at !== goal) requestAnimationFrame(step);
+      else running = false;
+    };
+
+    const sync = () => {
+      goal = window.scrollY > 300 ? 1 : 0;
+      if (calm) {
+        at = goal;
+        place();
+        return;
+      }
+      if (at === goal) {
+        place();
+        return;
+      }
+      if (!running) {
+        running = true;
+        last = 0;
+        requestAnimationFrame(step);
+      }
+    };
+
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    place();
+
+    cv.addEventListener('pointerenter', () => {
+      if (!buddy.classList.contains('perched')) return;
+      buddy.classList.remove('cheer');
+      void buddy.offsetWidth;
+      buddy.classList.add('cheer');
+    });
+    buddy.addEventListener('animationend', (event) => {
+      if (event.animationName.includes('hop')) buddy.classList.remove('cheer');
+    });
+  }
 
   document.getElementById('back-to-top')?.addEventListener('click', () => {
     window.scrollTo({ top: 0 });
