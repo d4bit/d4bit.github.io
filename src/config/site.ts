@@ -25,5 +25,5 @@ export const contact = {
 } as const;
 
 export const analytics = {
-  cloudflareToken: null as string | null,
+  goatcounter: 'd4bit' as string | null,
 } as const;
