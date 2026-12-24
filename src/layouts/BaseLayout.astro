@@ -122,13 +122,19 @@ const schema = {
 
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
 
-  {analytics.cloudflareToken && (
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon={`{"token": "${analytics.cloudflareToken}"}`}
-      is:inline
-    />
+  {analytics.goatcounter && (
+    <script is:inline async data-goatcounter={`https://${analytics.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
+  )}
+  {analytics.goatcounter && (
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || !window.goatcounter || !window.goatcounter.count) return;
+        var href = a.getAttribute('href');
+        var name = a.hasAttribute('download') ? 'cv' : href.indexOf('mailto:') === 0 ? 'email' : a.host !== location.host ? a.hostname.replace(/^www\./, '') : null;
+        if (name) window.goatcounter.count({ path: 'click/' + name + '/' + document.documentElement.lang, title: name, event: true });
+      });
+    </script>
   )}
 
   <script is:inline>
