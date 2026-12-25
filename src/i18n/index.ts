@@ -18,7 +18,7 @@ const en = {
     kicker: 'Professional Portfolio',
     intro:
       'Certified Salesforce architect based in Spain. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
-    founder: ['Founder of', ', a Hispanic community dedicated to Salesforce training and professional growth.'],
+    founder: ['Founder of', ', where I offer consulting, digital solutions, cybersecurity advice and mentoring for developers.'],
     contact: "Let's talk",
     photoAlt: 'David Román, in a navy blazer and light blue shirt',
     years: 'Years of experience',
@@ -146,7 +146,7 @@ const es: typeof en = {
     kicker: 'Portfolio profesional',
     intro:
       'Arquitecto Salesforce certificado, en España. Diseño arquitecturas robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
-    founder: ['Fundador de', ', una comunidad hispana dedicada a la formación en Salesforce y al crecimiento profesional.'],
+    founder: ['Fundador de', ', donde ofrezco asesoría, soluciones digitales, asesoría en ciberseguridad y mentoría para programadores.'],
     contact: 'Hablemos',
     photoAlt: 'David Román, con americana azul marino y camisa azul claro',
     years: 'Años de experiencia',
