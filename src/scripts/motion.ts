@@ -120,15 +120,27 @@ if (!calm) {
 const progress = document.getElementById('scroll-progress');
 if (progress) {
   let distance = 0;
+  let queued = false;
+  const wide = window.matchMedia('(min-width: 48rem)');
   const update = () => {
+    queued = false;
     const done = distance > 0 ? window.scrollY / distance : 0;
     progress.style.scale = `${done > 0.998 ? 1 : Math.max(done, 0)} 1`;
   };
-  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued || !wide.matches) return;
+      queued = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
   const measure = () => {
     distance = document.documentElement.scrollHeight - window.innerHeight;
     update();
   };
   window.addEventListener('resize', measure);
+  wide.addEventListener('change', measure);
   new ResizeObserver(measure).observe(document.documentElement);
 }

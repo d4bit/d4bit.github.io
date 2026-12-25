@@ -30,7 +30,8 @@ const logoHeight = "h-12";
         </h2>
     </div>
     <div class="relative flex marquee-mask" data-loop>
-        <div data-belt class="flex animate-marquee whitespace-nowrap items-center">
+        <div data-belt class="animate-marquee">
+            <div class="flex whitespace-nowrap items-center">
             {marqueeItems.map((client) => (
                 <div class="brand relative isolate flex-shrink-0 mx-10 group flex items-center justify-center w-40"> 
                     <img 
@@ -46,6 +47,7 @@ const logoHeight = "h-12";
                     />
                 </div>
             ))}
+            </div>
         </div>
     </div>
 </section>
@@ -72,7 +74,6 @@ const logoHeight = "h-12";
     }
 
     .animate-marquee {
-        display: flex;
         width: max-content;
         animation: marquee 48s linear infinite;
     }
