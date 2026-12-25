@@ -3,9 +3,8 @@
 }
 
 [data-loop][data-paused],
-[data-loop][data-paused] *,
-[data-loop][data-paused] *::before,
-[data-loop][data-paused] *::after {
+[data-loop][data-paused] :is(.swell, .mascot img, .animate-marquee, .animate-vertical-scroll),
+[data-loop][data-paused] .job-now::after {
   animation-play-state: paused !important;
 }
 

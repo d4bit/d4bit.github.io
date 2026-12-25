@@ -101,7 +101,8 @@ const groupedStack = categories.map(cat => ({
                 <div id="cert-scroll-container" class="bg-sf-mist dark:bg-gray-800 p-6 rounded-3xl h-[400px] overflow-hidden relative border border-sf-sky/30 dark:border-gray-600 shadow-inner block" data-loop>
                     <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-sf-mist dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>
                     
-                    <div data-belt class="animate-vertical-scroll space-y-4 py-2">
+                    <div data-belt class="animate-vertical-scroll">
+                        <div class="space-y-4 py-2">
                         {[...certifications, ...certifications].map((cert) => (
                             <a href={cert.url} target="_blank" rel="noopener noreferrer" 
                                class="block bg-white dark:bg-gray-700/50 p-4 rounded-2xl shadow-sm border border-sf-sky/30 dark:border-gray-600 hover:border-sf-blue hover:scale-[1.02] transition-all duration-300 relative z-20">
@@ -113,6 +114,7 @@ const groupedStack = categories.map(cat => ({
                                 </div>
                             </a>
                         ))}
+                        </div>
                     </div>
 
                     <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sf-mist dark:from-gray-800 to-transparent z-10 pointer-events-none"></div>

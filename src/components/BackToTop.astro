@@ -84,8 +84,11 @@ const { t } = useI18n(Astro.currentLocale);
 <script>
   const actions = document.getElementById('floating-actions');
 
+  let shown: boolean | undefined;
   const update = () => {
     const show = window.scrollY > 300;
+    if (show === shown) return;
+    shown = show;
     for (const name of ['translate-y-6', 'opacity-0', 'invisible', 'duration-200']) actions?.classList.toggle(name, !show);
     actions?.classList.toggle('duration-500', show);
   };
@@ -132,13 +135,11 @@ const { t } = useI18n(Astro.currentLocale);
     };
 
     const sync = () => {
-      goal = window.scrollY > 300 ? 1 : 0;
+      const next = window.scrollY > 300 ? 1 : 0;
+      if (next === goal && !running) return;
+      goal = next;
       if (calm) {
         at = goal;
-        place();
-        return;
-      }
-      if (at === goal) {
         place();
         return;
       }
@@ -150,7 +151,7 @@ const { t } = useI18n(Astro.currentLocale);
     };
 
     window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
+    window.addEventListener('resize', () => running || place());
     place();
 
     cv.addEventListener('pointerenter', () => {
