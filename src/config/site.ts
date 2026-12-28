@@ -20,7 +20,8 @@ export const site = {
 } as const;
 
 export const contact = {
-  formEndpoint: null as string | null,
+  formEndpoint: 'https://api.web3forms.com/submit' as string | null,
+  formKey: 'e120af32-2902-4f78-b2a4-3b9125303987',
   bookingUrl: null as string | null,
 } as const;
 
