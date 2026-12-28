@@ -18,7 +18,7 @@ const en = {
     kicker: 'Professional Portfolio',
     intro:
       'Certified Salesforce architect based in Spain. I design robust, scalable architectures and optimize critical business processes across the Salesforce ecosystem.',
-    founder: ['Founder of', ', a Hispanic community dedicated to Salesforce training and professional growth.'],
+    founder: ['Founder of', ', a digital agency that builds websites, online stores, apps and AI assistants for businesses.'],
     contact: "Let's talk",
     photoAlt: 'David Román, in a navy blazer and light blue shirt',
     years: 'Years of experience',
@@ -48,6 +48,8 @@ const en = {
   experience: {
     title: 'Work Experience',
     present: 'Present',
+    impulsaforce:
+      'I founded and lead a digital agency that designs and builds websites, online stores, apps and AI assistants for businesses across Spain.',
     sirocco:
       'Development of scalable solutions for international clients under SAFe methodology. Specialized in Apex, Lightning Web Components (LWC) and complex integrations, with deployment via Copado.',
     inetum:
@@ -111,9 +113,9 @@ const en = {
     about: 'I design and build Salesforce solutions: Apex, LWC, integrations and Agentforce.',
     facts: ['Spain (CET)', 'Spanish and English', 'Salesforce certifications'],
     elsewhere: 'Elsewhere',
-    blog: 'ImpulsaForce blog',
+    blog: 'Blog',
     trailblazer: 'Trailblazer profile',
-    community: 'ImpulsaForce is a community project, not a company.',
+    community: 'Founder of Impulsaforce, a digital agency.',
   },
   notFound: {
     title: 'Page not found — David Román',
@@ -123,7 +125,7 @@ const en = {
   },
   blog: {
     title: 'Blog — David Román',
-    description: 'The ImpulsaForce blog is under construction. Notes on Salesforce architecture, coming later.',
+    description: 'My blog is under construction. Notes on Salesforce architecture, coming later.',
     heading: 'Blog under construction',
     intro: 'I am preparing notes on Salesforce architecture, in Spanish and English. Until they are ready, you can find me on LinkedIn.',
     follow: 'Follow me on LinkedIn',
@@ -146,7 +148,7 @@ const es: typeof en = {
     kicker: 'Portfolio profesional',
     intro:
       'Arquitecto Salesforce certificado, en España. Diseño arquitecturas robustas y escalables y optimizo procesos de negocio críticos dentro del ecosistema Salesforce.',
-    founder: ['Fundador de', ', una comunidad hispana dedicada a la formación en Salesforce y al crecimiento profesional.'],
+    founder: ['Fundador de', ', agencia digital de webs, tiendas online, apps y asistentes con IA para negocios.'],
     contact: 'Hablemos',
     photoAlt: 'David Román, con americana azul marino y camisa azul claro',
     years: 'Años de experiencia',
@@ -176,6 +178,8 @@ const es: typeof en = {
   experience: {
     title: 'Experiencia',
     present: 'Actualidad',
+    impulsaforce:
+      'Fundé y dirijo una agencia digital que diseña y desarrolla webs, tiendas online, apps y asistentes con IA para negocios de toda España.',
     sirocco:
       'Desarrollo de soluciones escalables para clientes internacionales con metodología SAFe. Especializado en Apex, Lightning Web Components (LWC) e integraciones complejas, con despliegue mediante Copado.',
     inetum:
@@ -239,9 +243,9 @@ const es: typeof en = {
     about: 'Diseño y construyo soluciones en Salesforce: Apex, LWC, integraciones y Agentforce.',
     facts: ['España (CET)', 'Español e inglés', 'certificaciones Salesforce'],
     elsewhere: 'También en',
-    blog: 'Blog de ImpulsaForce',
+    blog: 'Blog',
     trailblazer: 'Perfil de Trailblazer',
-    community: 'ImpulsaForce es un proyecto de comunidad, no una empresa.',
+    community: 'Fundador de Impulsaforce, agencia digital.',
   },
   notFound: {
     title: 'Página no encontrada — David Román',
@@ -251,7 +255,7 @@ const es: typeof en = {
   },
   blog: {
     title: 'Blog — David Román',
-    description: 'El blog de ImpulsaForce está en construcción. Más adelante, notas sobre arquitectura Salesforce.',
+    description: 'Mi blog está en construcción. Más adelante, notas sobre arquitectura Salesforce.',
     heading: 'Blog en construcción',
     intro: 'Estoy preparando notas sobre arquitectura Salesforce, en español y en inglés. Mientras tanto, me encuentras en LinkedIn.',
     follow: 'Sígueme en LinkedIn',

@@ -8,9 +8,9 @@ export const site = {
     location: 'Spain',
     timezone: 'CET',
   },
-  community: {
-    name: 'ImpulsaForce',
-    tagline: 'Salesforce content and training for the Spanish-speaking ecosystem.',
+  company: {
+    name: 'Impulsaforce',
+    url: 'https://impulsaforce.github.io/',
   },
   social: {
     linkedin: 'https://www.linkedin.com/in/dabitforce',

@@ -52,6 +52,7 @@ const facts = [
           <div>
             <h2 class="text-sm font-bold mb-4 text-sf-sky uppercase tracking-wider">{t.footer.elsewhere}</h2>
             <ul>
+              <li><a href={site.company.url} target="_blank" rel="noopener" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">{site.company.name}</a></li>
               <li><a href={href('/blog/')} class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">{t.footer.blog}</a></li>
               <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">LinkedIn</a></li>
               <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-sm text-white/85 hover:text-sf-sky transition-colors">GitHub</a></li>
