@@ -94,6 +94,9 @@ const mailto = `mailto:${site.person.email}?subject=${encodeURIComponent(t.conta
 
         {contact.formEndpoint ? (
           <form id="contact-form" data-endpoint={contact.formEndpoint} data-texts={JSON.stringify(f)} class="space-y-5" novalidate>
+            <input type="hidden" name="access_key" value={contact.formKey} />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde el portfolio" />
+            <input type="hidden" name="from_name" value="Portfolio David Román" />
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div class="space-y-2">
                 <label for="cf-name" class="block text-xs font-bold text-gray-500 ml-1 uppercase">{f.name}</label>
@@ -142,7 +145,7 @@ const mailto = `mailto:${site.person.email}?subject=${encodeURIComponent(t.conta
 
             <div class="absolute -left-[9999px]" aria-hidden="true">
               <label for="cf-company-url">{f.honeypot}</label>
-              <input id="cf-company-url" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+              <input id="cf-company-url" type="text" name="botcheck" tabindex="-1" autocomplete="off" />
             </div>
 
             <button
