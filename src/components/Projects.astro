@@ -1,32 +1,35 @@
 ---
 import { Image } from 'astro:assets';
 import { useI18n } from '../i18n';
-import sheetsImg from '../assets/projects/sheets-rename.png';
-import freecramImg from '../assets/projects/freecram-scraper.png';
+import crewdeskImg from '../assets/projects/crewdesk.png';
+import impulsaforceImg from '../assets/projects/impulsaforce.png';
 import portfolioImg from '../assets/projects/portfolio.png';
 
 const { t } = useI18n(Astro.currentLocale);
 
 const projects = [
     {
-        title: "Sheets Rename Automation Tool",
-        description: t.projects.sheets,
-        tech: ["Python", "PDF", t.projects.interfaces],
-        link: "https://github.com/d4bit/SheetsRename",
-        image: sheetsImg
+        title: "CrewDesk",
+        description: t.projects.crewdesk,
+        tech: ["Electron", "React", "TypeScript"],
+        link: null,
+        label: t.projects.inProgress,
+        image: crewdeskImg
     },
     {
-        title: "FreeCram Question Scraper",
-        description: t.projects.freecram,
-        tech: ["Node.js", "Scraping", "csv"],
-        link: "https://github.com/d4bit/FreecramQuestionScraper",
-        image: freecramImg
+        title: "Impulsaforce",
+        description: t.projects.impulsaforce,
+        tech: ["HTML", "CSS", "JavaScript"],
+        link: "https://impulsaforce.github.io",
+        label: t.projects.website,
+        image: impulsaforceImg
     },
     {
         title: "Astro Portfolio Website",
         description: t.projects.portfolio,
         tech: ["Astro", "TailwindCSS", "JavaScript"],
         link: "https://github.com/d4bit/d4bit.github.io",
+        label: t.projects.repo,
         image: portfolioImg
     }
 ];
@@ -51,9 +54,7 @@ const projects = [
 
         <div class="grid md:grid-cols-3 gap-8">
             {projects.map((project) => (
-                <div data-reveal="card" class="group relative bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col 
-                            hover:-translate-y-1 hover:border-sf-blue dark:hover:border-sf-blue 
-                            cursor-pointer">
+                <div data-reveal="card" class:list={["group relative bg-white dark:bg-gray-700 border border-sf-sky/30 dark:border-gray-700 rounded-[2.5rem] overflow-hidden shadow-sm transition-all duration-300 ease-out flex flex-col hover:-translate-y-1 hover:border-sf-blue dark:hover:border-sf-blue", project.link && "cursor-pointer"]}>
                     
                     <div class="card-media relative aspect-[2/1] overflow-hidden">
                         <Image
@@ -84,14 +85,21 @@ const projects = [
                                 ))}
                             </div>
                             
-                            <div class="inline-flex items-center gap-2 text-sf-blue dark:text-sf-light font-bold text-sm group/link">
-                                <a href={project.link} target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">
-                                    {t.projects.repo}
-                                </a>
-                                <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
+                            {project.link ? (
+                                <div class="inline-flex items-center gap-2 text-sf-blue dark:text-sf-light font-bold text-sm group/link">
+                                    <a href={project.link} target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">
+                                        {project.label}
+                                    </a>
+                                    <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            ) : (
+                                <span class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 font-bold text-sm">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    {project.label}
+                                </span>
+                            )}
                         </div>
                     </div>
                 </div>

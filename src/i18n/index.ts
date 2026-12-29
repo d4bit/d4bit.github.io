@@ -63,13 +63,15 @@ const en = {
   },
   projects: {
     title: ['Open source &', 'side projects'],
-    intro: 'Small tools I have built and published. Not client work.',
+    intro: 'Products and tools of my own. Not client work.',
     github: 'View GitHub',
     repo: 'View Repository',
-    sheets:
-      'A Python tool that automates file renaming in Google Drive based on data extracted from Google Sheets, significantly improving organization and workflow efficiency.',
-    freecram:
-      'This Node.js project automates the extraction of web questions and answers to generate organized JSON files and an auto-grading Excel template for self-assessment.',
+    website: 'Visit website',
+    inProgress: 'In development',
+    crewdesk:
+      'The desktop where everything you make with AI lives, with one agent, Crew, that keeps it running: projects, local apps, chats, memory and usage for Claude, ChatGPT and Gemini. For Mac and Windows.',
+    impulsaforce:
+      'Website of Impulsaforce, the digital agency I founded: websites, online stores, apps and AI assistants for businesses. Fast, static and built on its own brand system.',
     portfolio:
       'A personal portfolio website built with Astro, showcasing projects and blog posts with a focus on performance, SEO, and modern web design principles.',
     interfaces: 'Interfaces',
@@ -193,13 +195,15 @@ const es: typeof en = {
   },
   projects: {
     title: ['Código abierto y', 'proyectos propios'],
-    intro: 'Pequeñas herramientas que he creado y publicado. No son trabajos para clientes.',
+    intro: 'Productos y herramientas propios. No son trabajos para clientes.',
     github: 'Ver GitHub',
     repo: 'Ver repositorio',
-    sheets:
-      'Herramienta en Python que renombra archivos de Google Drive automáticamente a partir de los datos de una hoja de Google Sheets, para ordenar mejor y trabajar más rápido.',
-    freecram:
-      'Proyecto en Node.js que extrae preguntas y respuestas de la web y genera archivos JSON ordenados y una plantilla de Excel que se corrige sola, para autoevaluarse.',
+    website: 'Ver la web',
+    inProgress: 'En desarrollo',
+    crewdesk:
+      'El escritorio donde vive todo lo que haces con IA, con un agente, Crew, que lo mantiene en marcha: proyectos, apps locales, conversaciones, memoria y uso de Claude, ChatGPT y Gemini. Para Mac y Windows.',
+    impulsaforce:
+      'Web de Impulsaforce, la agencia digital que he fundado: webs, tiendas online, apps y asistentes con IA para negocios. Rápida, estática y con su propio sistema de marca.',
     portfolio:
       'Portfolio personal hecho con Astro, con proyectos y artículos, y especial atención al rendimiento, el SEO y el diseño web actual.',
     interfaces: 'Interfaces',
