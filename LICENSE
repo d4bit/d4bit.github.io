@@ -1,44 +1,27 @@
-MIT License with Attribution
+Copyright (c) 2026 David Román Castellano (https://d4bit.github.io)
+All rights reserved.
 
-Copyright (c) 2026 David Román (https://d4bit.github.io)
+This repository and everything in it, including the source code, design,
+layout, styles, scripts, texts, blog posts, CV, photographs, portraits,
+illustrations, logos, images and any other content (together, the "Work"),
+are the exclusive property of David Román Castellano and are protected by
+copyright and other intellectual property laws.
 
-1. Code
+No license or right is granted to anyone, expressly or by implication, to
+use, copy, reproduce, modify, adapt, translate, merge, publish, publicly
+display or perform, distribute, sublicense, sell, host or create derivative
+works from the Work, in whole or in part, for any purpose, commercial or
+non-commercial, without the prior written permission of the copyright holder.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of the source code in this repository (the "Software"), to deal in the
-Software without restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions:
+The Work being publicly visible on GitHub or online does not grant any
+permission beyond what is strictly required by the GitHub Terms of Service
+to view the repository on GitHub. Forking or copying the Work does not grant
+any right to use, publish or deploy it.
 
-a) The above copyright notice and this permission notice shall be included in
-   all copies or substantial portions of the Software.
+Any unauthorized use may result in takedown notices and legal action.
 
-b) Any website, app or other public work built on the Software, or on a
-   substantial portion of it, must show a visible credit on every page where
-   it is used, for example in the footer, reading "Based on the portfolio of
-   David Román" with a working link to https://d4bit.github.io.
+Permission requests: https://d4bit.github.io
 
-c) The personal content described in section 2 must be removed or replaced,
-   including the analytics configuration (for example the GoatCounter code
-   "d4bit"), canonical URLs, structured data and share images that point to
-   d4bit.github.io.
-
-2. Personal content
-
-The following are not covered by the permission above and remain all rights
-reserved: the name, likeness and personal brand of David Román; photographs,
-portraits and illustrations of him; the CV and its files; the texts of the
-pages and blog posts; logos, project thumbnails and other images made for this
-site; and the names and marks of third parties shown on it. They may not be
-copied, reused or adapted without prior written permission.
-
-3. Disclaimer
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE WORK.
